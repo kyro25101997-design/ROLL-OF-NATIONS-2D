@@ -9,7 +9,7 @@ import kotlin.math.max
 class GameEngine(context: Context) {
     private val prefs = context.getSharedPreferences("roll_of_nations_save", Context.MODE_PRIVATE)
     private val saveKey = "state"
-    private val saveVersion = 2
+    private val saveVersion = 3
 
     fun load(): GameState {
         val raw = prefs.getString(saveKey, null) ?: return GameState()
@@ -26,7 +26,7 @@ class GameEngine(context: Context) {
     private fun decode(json: JSONObject): GameState {
         val defaults = GameState()
         val array = json.optJSONArray("countries")
-        val countries = array?.let { a ->
+        val parsedCountries = array?.let { a ->
             (0 until a.length()).mapNotNull { i ->
                 val v = a.optJSONObject(i) ?: return@mapNotNull null
                 val id = v.optString("id").trim()
@@ -40,10 +40,43 @@ class GameEngine(context: Context) {
                     flag=v.optString("flag","🏳️"), ownerId=v.optString("ownerId",id), isPlayer=v.optBoolean("isPlayer"),
                     iso3=v.optString("iso3",id), region=v.optString("region","Unknown"),
                     currency=v.optString("currency","USD"), populationDataYear=v.optInt("populationDataYear").coerceAtLeast(0),
-                    gdpDataYear=v.optInt("gdpDataYear").coerceAtLeast(0), dataStatus=v.optString("dataStatus","sample")
+                    gdpDataYear=v.optInt("gdpDataYear").coerceAtLeast(0), dataStatus=v.optString("dataStatus","sample"),
+                    iso2=v.optString("iso2",""), officialName=v.optString("officialName",v.optString("name",id)),
+                    nameMy=v.optString("nameMy",v.optString("name",id)), subregion=v.optString("subregion",""),
+                    currencyName=v.optString("currencyName",""), languages=v.optJSONArray("languages").asList(),
+                    callingCode=v.optString("callingCode",""), latitude=v.optNullableDouble("latitude"),
+                    longitude=v.optNullableDouble("longitude"), landlocked=v.optBoolean("landlocked"),
+                    borders=v.optJSONArray("borders").asList(), births2026=v.optLong("births2026").coerceAtLeast(0),
+                    deaths2026=v.optLong("deaths2026").coerceAtLeast(0), netMigration2026=v.optLong("netMigration2026"),
+                    fertilityRate2026=v.optNullableDouble("fertilityRate2026"),
+                    lifeExpectancy2026=v.optNullableDouble("lifeExpectancy2026"),
+                    medianAge2026=v.optNullableDouble("medianAge2026"),
+                    gdpGrowthForecast2026=v.optNullableDouble("gdpGrowthForecast2026"),
+                    inflationForecast2026=v.optNullableDouble("inflationForecast2026"),
+                    governmentDebtPercent2026=v.optNullableDouble("governmentDebtPercent2026"),
+                    governmentBalancePercent2026=v.optNullableDouble("governmentBalancePercent2026"),
+                    unemploymentForecast2026=v.optNullableDouble("unemploymentForecast2026"),
+                    forecastDataYear=v.optInt("forecastDataYear").coerceAtLeast(0),
+                    politicalDataStatus=v.optString("politicalDataStatus","unverified")
                 )
             }.distinctBy { it.id }
-        }?.takeIf { it.isNotEmpty() } ?: defaults.countries
+        }.orEmpty()
+        // Upgrade older saves that only contained the five starter nations.
+        // Preserve mutable gameplay state, but refresh the static 2026 baseline.
+        val countries = when {
+            parsedCountries.isEmpty() -> defaults.countries
+            parsedCountries.size < defaults.countries.size -> {
+                val savedById = parsedCountries.associateBy { it.id }
+                defaults.countries.map { base ->
+                    savedById[base.id]?.let { old ->
+                        base.copy(treasuryBillions=old.treasuryBillions,
+                            stability=old.stability.coerceIn(0,100),
+                            happiness=old.happiness.coerceIn(0,100), ownerId=old.ownerId)
+                    } ?: base
+                }
+            }
+            else -> parsedCountries
+        }
         val playerId = json.optString("playerCountryId",defaults.playerCountryId)
             .takeIf { id -> countries.any { it.id==id } } ?: countries.first().id
         val normalized = countries.map { it.copy(isPlayer=it.id==playerId) }
@@ -63,7 +96,7 @@ class GameEngine(context: Context) {
                 c.optJSONArray("buildings").asSet(),c.optInt("infrastructureLevel",1).coerceIn(1,100))
         } }
         return GameState(
-            year=json.optInt("year,2026").let { json.optInt("year",defaults.year) }.coerceIn(1,9999),
+            year=json.optInt("year",defaults.year).coerceIn(1,9999),
             month=json.optInt("month",1).coerceIn(1,12), turn=json.optInt("turn",1).coerceAtLeast(1),
             turnMonths=json.optInt("turnMonths",1).validMonths(), playerCountryId=playerId,countries=normalized,
             military=MilitaryForces(m.optLong("army").coerceAtLeast(0),m.optLong("navy").coerceAtLeast(0),
@@ -99,7 +132,21 @@ class GameEngine(context: Context) {
             .put("area",c.areaKm2).put("treasury",c.treasuryBillions).put("stability",c.stability).put("happiness",c.happiness)
             .put("flag",c.flag).put("ownerId",c.ownerId).put("isPlayer",c.isPlayer).put("iso3",c.iso3).put("region",c.region)
             .put("currency",c.currency).put("populationDataYear",c.populationDataYear).put("gdpDataYear",c.gdpDataYear)
-            .put("dataStatus",c.dataStatus)) }
+            .put("dataStatus",c.dataStatus).put("iso2",c.iso2).put("officialName",c.officialName)
+            .put("nameMy",c.nameMy).put("subregion",c.subregion).put("currencyName",c.currencyName)
+            .put("languages",c.languages.toJson()).put("callingCode",c.callingCode)
+            .put("latitude",c.latitude ?: JSONObject.NULL).put("longitude",c.longitude ?: JSONObject.NULL)
+            .put("landlocked",c.landlocked).put("borders",c.borders.toJson())
+            .put("births2026",c.births2026).put("deaths2026",c.deaths2026).put("netMigration2026",c.netMigration2026)
+            .put("fertilityRate2026",c.fertilityRate2026 ?: JSONObject.NULL)
+            .put("lifeExpectancy2026",c.lifeExpectancy2026 ?: JSONObject.NULL)
+            .put("medianAge2026",c.medianAge2026 ?: JSONObject.NULL)
+            .put("gdpGrowthForecast2026",c.gdpGrowthForecast2026 ?: JSONObject.NULL)
+            .put("inflationForecast2026",c.inflationForecast2026 ?: JSONObject.NULL)
+            .put("governmentDebtPercent2026",c.governmentDebtPercent2026 ?: JSONObject.NULL)
+            .put("governmentBalancePercent2026",c.governmentBalancePercent2026 ?: JSONObject.NULL)
+            .put("unemploymentForecast2026",c.unemploymentForecast2026 ?: JSONObject.NULL)
+            .put("forecastDataYear",c.forecastDataYear).put("politicalDataStatus",c.politicalDataStatus)) }
         val events=JSONArray()
         s.events.takeLast(100).forEach { e -> events.put(JSONObject().put("title",e.title).put("detail",e.detail).put("month",e.month).put("year",e.year)) }
         val cities=JSONArray()
@@ -136,18 +183,22 @@ class GameEngine(context: Context) {
         val month=(total-1)%12+1
         val years=months/12.0
         val updated=state.countries.map { c ->
-            val baseGrowth=when(c.id) { "CHN"->0.002; "IND"->0.008; "RUS"->0.001; "USA"->0.005; else->0.004 }
-            val stability=((c.stability.coerceIn(0,100)-50)/5000.0)
-            val popRate=(baseGrowth+stability).coerceIn(-0.02,0.03)
-            val gdpRate=(0.02+stability).coerceIn(-0.05,0.06)
+            val hasDemographicData = c.births2026 > 0 || c.deaths2026 > 0
+            val annualPopulationChange = if (hasDemographicData) {
+                c.births2026 - c.deaths2026 + c.netMigration2026
+            } else 0L
+            val popRate = if (c.population > 0 && hasDemographicData) {
+                (annualPopulationChange.toDouble() / c.population.toDouble()).coerceIn(-0.03,0.04)
+            } else 0.004
+            val gdpRate = ((c.gdpGrowthForecast2026 ?: 2.0) / 100.0).coerceIn(-0.20,0.20)
             val gdp=(c.gdpBillions*(1.0+gdpRate*years)).coerceAtLeast(0.0)
             c.copy(population=max(0L,c.population+(c.population*popRate*years).toLong()),gdpBillions=gdp,
                 treasuryBillions=(c.treasuryBillions+gdp*0.003*years).coerceAtLeast(0.0),
                 stability=(c.stability+if(gdpRate>=0) 1 else -1).coerceIn(0,100),
                 happiness=(c.happiness+if(gdpRate>=0) 1 else -1).coerceIn(0,100))
         }
-        val event=WorldEvent("Turn ${state.turn+1}: Economic simulation",
-            "Player and AI nations completed the prototype population and economy update.",month,year)
+        val event=WorldEvent("Turn ${state.turn+1}: World simulation",
+            "The player nation and ${(updated.size-1).coerceAtLeast(0)} AI nations completed the turn using the loaded 2026 demographic and macroeconomic baseline.",month,year)
         return state.copy(year=year,month=month,turn=state.turn+1,countries=updated,
             events=(state.events+event).takeLast(100),schemaVersion=saveVersion).also { save(it) }
     }
@@ -167,7 +218,12 @@ class GameEngine(context: Context) {
     private fun String.languageCode()=if(this=="my") "my" else "en"
     private fun Double.nonNegative()=if(isFinite()) coerceAtLeast(0.0) else 0.0
     private fun Double.finiteOrZero()=if(isFinite()) this else 0.0
+    private fun JSONObject.optNullableDouble(key:String):Double? =
+        if(!has(key) || isNull(key)) null else optDouble(key).takeIf { it.isFinite() }
     private fun JSONArray?.asSet():Set<String> = if(this==null) emptySet() else
         (0 until length()).mapNotNull { optString(it).takeIf { value -> value.isNotBlank() } }.toSet()
+    private fun JSONArray?.asList():List<String> = if(this==null) emptyList() else
+        (0 until length()).mapNotNull { optString(it).takeIf { value -> value.isNotBlank() } }
     private fun Set<String>.toJson()=JSONArray().also { a -> forEach { a.put(it) } }
+    private fun List<String>.toJson()=JSONArray().also { a -> forEach { a.put(it) } }
 }

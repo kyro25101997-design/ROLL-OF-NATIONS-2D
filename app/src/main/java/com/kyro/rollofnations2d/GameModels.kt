@@ -121,8 +121,8 @@ data class GameState(
     val language: String = "en",
     val schemaVersion: Int = 2,
     val worldDataYear: Int = 2026,
-    val worldDataSource: String = "UN WPP 2024; World Bank WDI; IMF WEO Oct 2026; ODbL country metadata",
-    val worldDataStatus: String = "195_COUNTRIES_CORE_DATA_PARTIAL_POLITICS"
+    val worldDataSource: String = "UN WPP 2024; World Bank WDI; IMF WEO Oct 2026; CIA Factbook 2026-01-22; CLDR; ODbL country metadata",
+    val worldDataStatus: String = "195_COUNTRIES_CORE_DATA_PARTIAL_POLITICS_194_FACTBOOK_SNAPSHOT"
 ) {
     val playerCountry: Country? get() = countries.firstOrNull { it.id == playerCountryId }
 }
@@ -192,7 +192,7 @@ object CoreStrings {
             "systems" to ("အော့ဖ်လိုင်း တစ်ဦးတည်းကစားမှု" to "OFFLINE SINGLE PLAYER"),
             "sample_data" to ("ဒေတာလွှမ်းခြုံမှု" to "DATA COVERAGE"),
             "data_status" to ("ကမ္ဘာ့ဒေတာအခြေအနေ" to "WORLD DATA STATUS"),
-            "data_incomplete" to ("ခေါင်းဆောင်နဲ့ နိုင်ငံရေးဒေတာကို နိုင်ငံအလိုက် ထပ်မံအတည်ပြုရန် ကျန်ရှိသည်။" to "Leaders and political details still require country-by-country verification."),
+            "data_incomplete" to ("၁၉၄ နိုင်ငံအတွက် ၂၀၂၆-၀၁-၂၂ Factbook ဒေတာပါဝင်သည်။ ပါလက်စတိုင်းနှင့် ၂၀၂၆ နောက်ပိုင်း အပြောင်းအလဲများကို ထပ်မံစစ်ဆေးရန် လိုသည်။" to "Factbook snapshot covers 194 countries as of 2026-01-22; Palestine and later 2026 changes still need verification."),
             "countries_loaded" to ("နိုင်ငံများ ထည့်သွင်းပြီး" to "COUNTRIES LOADED"),
             "population_source" to ("လူဦးရေဒေတာ" to "POPULATION DATA"),
             "gdp_source" to ("GDP ဒေတာ" to "GDP DATA"),

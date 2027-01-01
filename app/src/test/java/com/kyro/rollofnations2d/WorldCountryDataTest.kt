@@ -57,6 +57,34 @@ class WorldCountryDataTest {
         })
     }
 
+    @Test fun turnCalendarHandlesMonthAndYearBoundaries() {
+        assertEquals(TurnDate(2026, 2, 1), TurnCalendar.advance(2026, 1, 0, 1))
+        assertEquals(TurnDate(2027, 1, 5), TurnCalendar.advance(2026, 12, 4, 1))
+        assertEquals(TurnDate(2027, 1, 1), TurnCalendar.advance(2026, 1, 0, 12))
+        assertEquals(TurnDate(2026, 4, 1), TurnCalendar.advance(2026, 1, 0, 3))
+        assertEquals(TurnDate(2026, 7, 1), TurnCalendar.advance(2026, 1, 0, 6))
+        assertEquals(TurnDate(2026, 2, 1), TurnCalendar.advance(2026, 1, 0, 2))
+    }
+
+    @Test fun legacyFiveCountrySaveMigratesWithoutLosingMutableState() {
+        val defaults = CountryCatalog.starterCountries()
+        val baseMyanmar = defaults.first { it.id == "MMR" }
+        val legacyMyanmar = baseMyanmar.copy(
+            population = 1L, gdpBillions = 1.0, treasuryBillions = 12.5,
+            stability = 81, happiness = 73, ownerId = "USA"
+        )
+        val migrated = CountrySaveMigration.merge(defaults, listOf(legacyMyanmar))
+        val upgradedMyanmar = migrated.first { it.id == "MMR" }
+        assertEquals(195, migrated.size)
+        assertEquals(baseMyanmar.population, upgradedMyanmar.population)
+        assertEquals(baseMyanmar.gdpBillions, upgradedMyanmar.gdpBillions, 0.0)
+        assertEquals(12.5, upgradedMyanmar.treasuryBillions, 0.0)
+        assertEquals(81, upgradedMyanmar.stability)
+        assertEquals(73, upgradedMyanmar.happiness)
+        assertEquals("USA", upgradedMyanmar.ownerId)
+        assertEquals(baseMyanmar.headOfState, upgradedMyanmar.headOfState)
+    }
+
     @Test fun all59RequirementsHaveLocalizedTitles() {
         assertEquals(59, RuleCatalog.all.size)
         assertEquals(59, (1..59).count {

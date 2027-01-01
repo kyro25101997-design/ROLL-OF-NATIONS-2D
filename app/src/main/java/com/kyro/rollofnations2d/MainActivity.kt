@@ -56,7 +56,7 @@ class MainActivity:ComponentActivity() {
         Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.SpaceBetween,modifier=Modifier.fillMaxWidth()) {
             Column {
                 Text("ROLL OF NATIONS",color=Color.White,fontSize=24.sp,fontWeight=FontWeight.Black,letterSpacing=1.sp)
-                Text("2D WORLD STRATEGY  •  CORE FOUNDATION",color=Accent,fontSize=10.sp,fontWeight=FontWeight.Bold)
+                Text(if(my) "၂D ကမ္ဘာ့မဟာဗျူဟာ  •  အခြေခံစနစ်" else "2D WORLD STRATEGY  •  CORE FOUNDATION",color=Accent,fontSize=10.sp,fontWeight=FontWeight.Bold)
             }
             TextButton(onClick={onLanguage(if(my) "en" else "my")}) {
                 Text(if(my) "မြန်မာ" else "EN / MY",color=Accent,fontWeight=FontWeight.Bold)

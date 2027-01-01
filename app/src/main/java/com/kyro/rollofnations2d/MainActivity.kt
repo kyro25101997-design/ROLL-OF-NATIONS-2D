@@ -98,6 +98,14 @@ class MainActivity:ComponentActivity() {
                 color=Muted,fontSize=11.sp)
             Text("${t("government")}: ${player.government}  •  ${t("leader")}: ${player.leader}",
                 color=Muted,fontSize=10.sp)
+            Text("${t("head_of_state")}: ${player.headOfState.ifBlank { "Data pending" }}",
+                color=Muted,fontSize=10.sp)
+            Text("${t("head_of_government")}: ${player.headOfGovernment.ifBlank { "Data pending" }}",
+                color=Muted,fontSize=10.sp)
+            Text("${t("political_parties")}: ${player.politicalParties.ifBlank { "Data pending" }.take(220)}",
+                color=Muted,fontSize=9.sp)
+            Text("${t("military_data")}: ${player.militaryBranches.ifBlank { "Data pending" }.take(180)}",
+                color=Muted,fontSize=9.sp)
             Text("${t("gdp")}: $ ${player.gdpBillions}B  •  ${t("area")}: ${player.areaKm2} km²",
                 color=Muted,fontSize=11.sp)
             Text("${t("sample_data")}: ${player.dataStatus.uppercase()}  •  POP/GDP: ${player.populationDataYear}/${if(player.gdpDataYear>0) player.gdpDataYear else "N/A"}",
@@ -108,8 +116,10 @@ class MainActivity:ComponentActivity() {
                 color=Muted,fontSize=9.sp)
             Text("${t("forecast_source")}: IMF WEO • ${if(player.forecastDataYear>0) player.forecastDataYear else "Unavailable"}",
                 color=Muted,fontSize=9.sp)
-            Text("${t("political_source")}: ${player.politicalDataStatus.uppercase()}",
+            Text("${t("political_source")}: ${player.politicalDataStatus.uppercase()} • ${player.politicalDataYear}",
                 color=Accent,fontSize=9.sp)
+            Text(player.politicalDataSource.ifBlank { "Political data not verified" },
+                color=Muted,fontSize=9.sp)
         }
         Text(t("modules"),color=Accent,fontSize=12.sp,fontWeight=FontWeight.Bold)
         ModuleCard("WORLD MAP","Country dataset and interactive map integration pending")

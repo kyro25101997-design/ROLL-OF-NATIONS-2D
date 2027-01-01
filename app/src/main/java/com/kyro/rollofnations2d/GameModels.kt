@@ -74,9 +74,10 @@ fun Country.displayGovernment(language: String): String {
     return when {
         "military regime" in g -> "စစ်အုပ်ချုပ်ရေးစနစ်"
         "communist party-led" in g -> "ကွန်မြူနစ်ပါတီဦးဆောင်သည့်စနစ်"
+        "federal presidential republic" in g -> "ဖက်ဒရယ်သမ္မတစနစ်"
         "presidential republic" in g -> "သမ္မတစနစ်သမ္မတနိုင်ငံ"
-        "parliamentary republic" in g -> "ပါလီမန်သမ္မတနိုင်ငံ"
         "federal parliamentary republic" in g -> "ဖက်ဒရယ်ပါလီမန်သမ္မတနိုင်ငံ"
+        "parliamentary republic" in g -> "ပါလီမန်သမ္မတနိုင်ငံ"
         "semi-presidential" in g -> "တစ်ဝက်သမ္မတစနစ်"
         "constitutional monarchy" in g -> "ဖွဲ့စည်းပုံအခြေခံဥပဒေပါ ဘုရင်စနစ်"
         "absolute monarchy" in g -> "အကြွင်းမဲ့ဘုရင်စနစ်"
@@ -175,7 +176,7 @@ object RuleCatalog {
         "Premium detailed 2D military map","Custom difficulty and AI settings",
         "Country selection by tapping the map","Country profile with leader, capital and statistics",
         "Newspaper-style world news","Current flags displayed on the map","Separate military dashboard",
-        "Separate financial dashboard","Separate diplomatic dashboard","Capital capture and headquarters relocation",
+        "Separate financial dashboard","Separate diplomatic dashboard","Capital marker and capture effects on politics and economy","Headquarters relocation",
         "National institutions and headquarters construction","Conquered-territory ownership display",
         "Negotiated peace terms and war outcomes","Elections and leadership transitions",
         "Elections for player and AI nations","Current political parties and party counts",
@@ -228,7 +229,7 @@ object RuleCatalog {
         "သီးခြား စစ်ရေးထိန်းချုပ်ခန်း",
         "သီးခြား ဘဏ္ဍာရေးထိန်းချုပ်ခန်း",
         "သီးခြား သံတမန်ရေးထိန်းချုပ်ခန်း",
-        "မြို့တော်သိမ်းပိုက်မှုနှင့် ဌာနချုပ်ပြောင်းရွှေ့ခြင်း",
+        "မြို့တော်အမှတ်အသားနှင့် သိမ်းပိုက်မှု၏ နိုင်ငံရေး/စီးပွားရေးသက်ရောက်မှု","ဌာနချုပ်နေရာပြောင်းရွှေ့နိုင်ခြင်း",
         "နိုင်ငံ့အဖွဲ့အစည်းနှင့် ဌာနချုပ် တည်ဆောက်ခြင်း",
         "သိမ်းပိုက်နယ်မြေပိုင်ဆိုင်မှု ပြသခြင်း",
         "ငြိမ်းချမ်းရေးသဘောတူညီချက်နှင့် စစ်ပွဲရလဒ်",

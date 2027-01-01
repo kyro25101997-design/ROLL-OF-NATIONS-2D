@@ -106,8 +106,18 @@ class MainActivity:ComponentActivity() {
                 color=Muted,fontSize=9.sp)
             Text("${t("military_data")}: ${player.militaryBranches.ifBlank { t("data_pending") }.take(180)}",
                 color=Muted,fontSize=9.sp)
-            Text("${t("gdp")}: $ ${player.gdpBillions}B  •  ${t("area")}: ${player.areaKm2} km²",
+            Text("${t("gdp")}: ${if(player.gdpDataYear>0) "$ ${player.gdpBillions}B" else t("not_available")}  •  ${t("area")}: ${player.areaKm2} km²",
                 color=Muted,fontSize=11.sp)
+            Text("${t("administrative")}: ${player.administrativeDivisions.ifBlank { t("data_pending") }.take(180)}",
+                color=Muted,fontSize=9.sp)
+            Text("${t("legislature")}: ${player.legislature.ifBlank { t("data_pending") }} • ${player.mostRecentElectionDate.ifBlank { t("not_available") }}",
+                color=Muted,fontSize=9.sp)
+            Text("${t("military_personnel")}: ${player.militaryPersonnel.ifBlank { t("not_available") }.take(160)}",
+                color=Muted,fontSize=9.sp)
+            Text("${t("military_spending")}: ${player.militaryExpenditures.ifBlank { t("not_available") }.take(140)}",
+                color=Muted,fontSize=9.sp)
+            Text("${t("military_equipment")}: ${player.militaryEquipment.ifBlank { t("not_available") }.take(140)}",
+                color=Muted,fontSize=9.sp)
             Text("${t("sample_data")}: ${player.dataStatus.uppercase()}  •  POP/GDP: ${player.populationDataYear}/${if(player.gdpDataYear>0) player.gdpDataYear else t("not_available")}",
                 color=Accent,fontSize=9.sp)
             Text("${t("population_source")}: UN WPP 2024 • 2026 medium projection",
@@ -131,7 +141,7 @@ class MainActivity:ComponentActivity() {
         PanelCard {
             Text(t("finance"),color=Accent,fontWeight=FontWeight.Bold)
             Text("${t("treasury")}: $ ${player.treasuryBillions}B",color=Color.White,fontSize=13.sp)
-            Text("${t("gdp")}: $ ${player.gdpBillions}B  •  ${t("stability")}: ${player.stability}/100",
+            Text("${t("gdp")}: ${if(player.gdpDataYear>0) "$ ${player.gdpBillions}B" else t("not_available")}  •  ${t("stability")}: ${player.stability}/100",
                 color=Muted,fontSize=11.sp)
             Text("${t("population")}: ${player.population}",color=Muted,fontSize=11.sp)
         }

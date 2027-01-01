@@ -64,7 +64,7 @@ class MainActivity:ComponentActivity() {
         }
         PanelCard {
             Text(t("world_status"),color=Muted,fontSize=11.sp,fontWeight=FontWeight.Bold)
-            Text("${state.year}  •  ${state.month.toString().padStart(2,'0')}  •  TURN ${state.turn}",
+            Text("${state.year}  •  ${state.month.toString().padStart(2,'0')}  •  ${t("turn_label")} ${state.turn}",
                 color=Color.White,fontSize=19.sp,fontWeight=FontWeight.Bold)
             Text(t("turn_length"),color=Muted,fontSize=10.sp)
             Row(horizontalArrangement=Arrangement.spacedBy(6.dp)) {
@@ -118,7 +118,7 @@ class MainActivity:ComponentActivity() {
                 color=Muted,fontSize=9.sp)
             Text("${t("military_equipment")}: ${player.militaryEquipment.ifBlank { t("not_available") }.take(140)}",
                 color=Muted,fontSize=9.sp)
-            Text("${t("sample_data")}: ${player.dataStatus.uppercase()}  •  POP/GDP: ${player.populationDataYear}/${if(player.gdpDataYear>0) player.gdpDataYear else t("not_available")}",
+            Text("${t("sample_data")}: POP/GDP ${player.populationDataYear}/${if(player.gdpDataYear>0) player.gdpDataYear else t("not_available")}",
                 color=Accent,fontSize=9.sp)
             Text("${t("population_source")}: UN WPP 2024 • 2026 medium projection",
                 color=Muted,fontSize=9.sp)
@@ -126,7 +126,7 @@ class MainActivity:ComponentActivity() {
                 color=Muted,fontSize=9.sp)
             Text("${t("forecast_source")}: IMF WEO • ${if(player.forecastDataYear>0) player.forecastDataYear else t("not_available")}",
                 color=Muted,fontSize=9.sp)
-            Text("${t("political_source")}: ${player.politicalDataStatus.uppercase()} • ${player.politicalDataYear}",
+            Text("${t("political_source")}: ${if(player.politicalDataStatus=="unverified") t("data_pending") else "Factbook • 2026-01-22"} • ${player.politicalDataYear}",
                 color=Accent,fontSize=9.sp)
             Text(player.politicalDataSource.ifBlank { t("data_pending") },
                 color=Muted,fontSize=9.sp)
@@ -155,7 +155,7 @@ class MainActivity:ComponentActivity() {
         }
         PanelCard {
             Text(t("data_status"),color=Accent,fontWeight=FontWeight.Bold)
-            Text("${state.worldDataYear} • ${state.worldDataStatus.uppercase()}",color=Color.White,fontSize=12.sp)
+            Text("${state.worldDataYear} • ${if(state.worldDataStatus.contains("PARTIAL")) t("world_data_partial") else t("data_pending")}",color=Color.White,fontSize=12.sp)
             Text(state.worldDataSource,color=Muted,fontSize=10.sp)
             Text(t("data_incomplete"),color=Accent,fontSize=10.sp)
         }

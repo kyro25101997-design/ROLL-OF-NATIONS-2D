@@ -68,6 +68,28 @@ data class Country(
 fun Country.displayName(language: String): String =
     if (language == "my" && nameMy.isNotBlank()) nameMy else name
 
+fun Country.displayGovernment(language: String): String {
+    if (language != "my") return government
+    val g = government.lowercase()
+    return when {
+        "military regime" in g -> "စစ်အုပ်ချုပ်ရေးစနစ်"
+        "communist party-led" in g -> "ကွန်မြူနစ်ပါတီဦးဆောင်သည့်စနစ်"
+        "presidential republic" in g -> "သမ္မတစနစ်သမ္မတနိုင်ငံ"
+        "parliamentary republic" in g -> "ပါလီမန်သမ္မတနိုင်ငံ"
+        "federal parliamentary republic" in g -> "ဖက်ဒရယ်ပါလီမန်သမ္မတနိုင်ငံ"
+        "semi-presidential" in g -> "တစ်ဝက်သမ္မတစနစ်"
+        "constitutional monarchy" in g -> "ဖွဲ့စည်းပုံအခြေခံဥပဒေပါ ဘုရင်စနစ်"
+        "absolute monarchy" in g -> "အကြွင်းမဲ့ဘုရင်စနစ်"
+        "federation of monarchies" in g -> "ဘုရင်နိုင်ငံများ ဖက်ဒရေးရှင်း"
+        "one-party" in g -> "တစ်ပါတီစနစ်"
+        "parliamentary democracy" in g -> "ပါလီမန်ဒီမိုကရေစီစနစ်"
+        "federal republic" in g -> "ဖက်ဒရယ်သမ္မတနိုင်ငံ"
+        "republic" in g -> "သမ္မတနိုင်ငံ"
+        "monarchy" in g -> "ဘုရင်စနစ်"
+        else -> government
+    }
+}
+
 data class MilitaryForces(
     val army: Long = 0, val navy: Long = 0, val airForce: Long = 0,
     val defenseBudgetBillions: Double = 0.0, val readiness: Int = 50, val morale: Int = 50
@@ -162,6 +184,68 @@ object RuleCatalog {
         "Agriculture, food production and supply","Natural resources, mining and exports",
         "Environment, forests and climate policy","Electricity generation, grid and energy security"
     ).mapIndexed { index, title -> RuleInfo(index + 1, title, "Design requirement ${index + 1}") }
+    private val titlesMy = listOf(
+        "အလှည့်စနစ်နှင့် AI အလှည့်အစီအစဉ်",
+        "ကမ္ဘာ့မြေပုံ၊ နယ်နိမိတ်၊ နိုင်ငံရွေးချယ်မှုနှင့် ချဲ့/ချုံ့",
+        "၂၀၂၆ နိုင်ငံရေး၊ စီးပွားရေးနှင့် စစ်ရေးအခြေခံဒေတာ",
+        "မည်သည့်နိုင်ငံကိုမဆို ရွေးချယ်ကစားနိုင်ခြင်း",
+        "နိုင်ငံအလိုက် စတင်အခြေအနေစာရင်း",
+        "၂၀၂၆ နိုင်ငံ့ခေါင်းဆောင်များ",
+        "ခေါင်းဆောင်ဗဟိုပြု အုပ်ချုပ်ရေး",
+        "လက်ရှိအစိုးရစနစ်ကို ထိန်းသိမ်းခြင်း",
+        "စစ်တပ်ကို ကိုယ်တိုင် သို့မဟုတ် AI ဖြင့် ကွပ်ကဲခြင်း",
+        "စစ်ကြေညာမှုကို တရားဝင်လုပ်ဆောင်ခြင်း",
+        "နိုင်ငံတကာ၏ အခြေအနေအလိုက် တုံ့ပြန်မှု",
+        "သံတမန်ရေး၊ စာချုပ်၊ မဟာမိတ်နှင့် ငြိမ်းချမ်းရေး",
+        "နိုင်ငံ့စီးပွားရေး၊ အခွန်၊ ဘတ်ဂျက်နှင့် ကုန်သွယ်ရေး",
+        "လူဦးရေ၊ အလုပ်အကိုင်နှင့် လူနေမှုအဆင့်",
+        "နည်းပညာ၊ စက်မှု၊ စွမ်းအင်နှင့် သယ်ယူပို့ဆောင်ရေး",
+        "ပြည်တွင်းနိုင်ငံရေး၊ တည်ငြိမ်မှုနှင့် မငြိမ်သက်မှု",
+        "အလှည့်ကြာချိန် ၁၊ ၃၊ ၆၊ ၁၂ လ",
+        "ကမ္ဘာ့နိုင်ငံအားလုံးကို အုပ်စိုးနိုင်ရေး အနိုင်ရစည်းမျဉ်း",
+        "သိမ်းပိုက်နယ်မြေ ပေါင်းစည်းခြင်း သို့မဟုတ် လက်အောက်ခံနိုင်ငံထားခြင်း",
+        "မြို့တည်ဆောက်ရေးနှင့် စီမံခန့်ခွဲမှု",
+        "သယ်ယူပို့ဆောင်ရေး၊ ကုန်သွယ်ရေးလမ်းကြောင်းနှင့် ထောက်ပံ့ရေး",
+        "ထောက်လှမ်းရေးနှင့် လျှို့ဝှက်စစ်ဆင်ရေး",
+        "သဘာဝဘေးအန္တရာယ်နှင့် ကမ္ဘာ့ဖြစ်ရပ်များ",
+        "အလှည့်တိုင်း အလိုအလျောက်သိမ်းဆည်းပြီး ပြန်လည်စတင်နိုင်ခြင်း",
+        "အင်တာနက်မလိုသော တစ်ဦးတည်းကစားမှုနှင့် AI နိုင်ငံများ",
+        "2D မြေပုံ၊ ချဲ့/ချုံ့၊ ရွှေ့ခြင်းနှင့် အသေးစိတ်မြင်ကွင်း",
+        "အုပ်ချုပ်ရေးဒေသ၊ ခရိုင်နှင့် မြို့နယ်များ",
+        "ကြည်းတပ်၊ ရေတပ်၊ လေတပ်၊ တပ်ဖွဲ့နှင့် အခြေစိုက်စခန်း",
+        "တပ်သားစုဆောင်းခြင်းနှင့် စစ်လက်နက်ထုတ်လုပ်ခြင်း",
+        "လေ့ကျင့်ရေး၊ စိတ်ဓာတ်၊ အတွေ့အကြုံနှင့် အသင့်အနေအထား",
+        "လက်ရှိနိုင်ငံတော်အလံနှင့် သင်္ကေတများ",
+        "နိုင်ငံတကာအဖွဲ့အစည်းနှင့် အဖွဲ့ဝင်နိုင်ငံများ",
+        "မြန်မာ/အင်္ဂလိပ် ဘာသာပြောင်းနိုင်ခြင်း",
+        "တေးဂီတ၊ ပတ်ဝန်းကျင်အသံနှင့် အသံအတိုးအကျယ်ထိန်းချုပ်မှု",
+        "အသေးစိတ် 2D စစ်ရေးမြေပုံ",
+        "စိတ်ကြိုက်ခက်ခဲမှုနှင့် AI ဆက်တင်များ",
+        "မြေပုံပေါ်ထိပြီး နိုင်ငံရွေးချယ်ခြင်း",
+        "နိုင်ငံအချက်အလက်၊ ခေါင်းဆောင်၊ မြို့တော်နှင့် စာရင်းများ",
+        "သတင်းစာပုံစံ ကမ္ဘာ့သတင်း",
+        "မြေပုံပေါ်တွင် နိုင်ငံအလံများပြသခြင်း",
+        "သီးခြား စစ်ရေးထိန်းချုပ်ခန်း",
+        "သီးခြား ဘဏ္ဍာရေးထိန်းချုပ်ခန်း",
+        "သီးခြား သံတမန်ရေးထိန်းချုပ်ခန်း",
+        "မြို့တော်သိမ်းပိုက်မှုနှင့် ဌာနချုပ်ပြောင်းရွှေ့ခြင်း",
+        "နိုင်ငံ့အဖွဲ့အစည်းနှင့် ဌာနချုပ် တည်ဆောက်ခြင်း",
+        "သိမ်းပိုက်နယ်မြေပိုင်ဆိုင်မှု ပြသခြင်း",
+        "ငြိမ်းချမ်းရေးသဘောတူညီချက်နှင့် စစ်ပွဲရလဒ်",
+        "ရွေးကောက်ပွဲနှင့် ခေါင်းဆောင်အပြောင်းအလဲ",
+        "Player နှင့် AI နိုင်ငံများ၏ ရွေးကောက်ပွဲ",
+        "လက်ရှိနိုင်ငံရေးပါတီများနှင့် ပါတီအရေအတွက်",
+        "မွေးဖွား၊ သေဆုံး၊ ရွှေ့ပြောင်းနှင့် ဒုက္ခသည်",
+        "နိုင်ငံသားဖြစ်မှု၊ သဘာဝခံယူမှုနှင့် အခွင့်အရေး",
+        "ကျောင်း၊ တက္ကသိုလ်နှင့် သုတေသနဌာန",
+        "ဆေးရုံ၊ ကျန်းမာရေးနှင့် ကပ်ရောဂါတုံ့ပြန်မှု",
+        "စိုက်ပျိုးရေး၊ အစားအစာထုတ်လုပ်မှုနှင့် ထောက်ပံ့ရေး",
+        "သဘာဝသယံဇာတ၊ သတ္တုတူးဖော်ရေးနှင့် တင်ပို့မှု",
+        "ပတ်ဝန်းကျင်၊ သစ်တောနှင့် ရာသီဥတုမူဝါဒ",
+        "လျှပ်စစ်ထုတ်လုပ်မှု၊ မဟာဓာတ်အားလိုင်းနှင့် စွမ်းအင်လုံခြုံရေး"
+    )
+    fun displayTitle(rule: RuleInfo, language: String): String =
+        if (language == "my") titlesMy.getOrElse(rule.number - 1) { rule.title } else rule.title
 }
 
 /** Centralized strings for the Core Foundation screens. */
@@ -201,7 +285,23 @@ object CoreStrings {
             "head_of_state" to ("နိုင်ငံ့အကြီးအကဲ" to "HEAD OF STATE"),
             "head_of_government" to ("အစိုးရအကြီးအကဲ" to "HEAD OF GOVERNMENT"),
             "political_parties" to ("နိုင်ငံရေးပါတီများ" to "POLITICAL PARTIES"),
-            "military_data" to ("စစ်ရေးအချက်အလက်" to "MILITARY DATA")
+            "military_data" to ("စစ်ရေးအချက်အလက်" to "MILITARY DATA"),
+            "data_pending" to ("ဒေတာ မရရှိသေးပါ" to "Data pending"),
+            "not_available" to ("မရရှိသေးပါ" to "Unavailable"),
+            "module_world_map" to ("ကမ္ဘာ့မြေပုံ" to "WORLD MAP"),
+            "module_world_map_desc" to ("နိုင်ငံအားလုံး၊ နယ်နိမိတ်နှင့် အပြန်အလှန်မြေပုံ" to "All countries, borders and interactive map"),
+            "module_military" to ("စစ်ရေး" to "MILITARY"),
+            "module_military_desc" to ("ကြည်း၊ ရေ၊ လေတပ်၊ အသင့်အနေအထားနှင့် စစ်ဆင်ရေး" to "Army, Navy, Air Force, readiness and operations"),
+            "module_finance" to ("ဘဏ္ဍာရေးနှင့် စီးပွားရေး" to "FINANCE & ECONOMY"),
+            "module_finance_desc" to ("ဘဏ္ဍာငွေ၊ ဝင်ငွေ၊ အသုံးစရိတ်၊ ကြွေးမြီနှင့် ကုန်သွယ်ရေး" to "Treasury, revenue, expenses, debt and trade"),
+            "module_diplomacy" to ("သံတမန်ရေး" to "DIPLOMACY"),
+            "module_diplomacy_desc" to ("မဟာမိတ်၊ စာချုပ်၊ ဆက်ဆံရေးနှင့် အဖွဲ့အစည်းများ" to "Alliances, treaties, relations and organizations"),
+            "module_society" to ("လူမှုရေး" to "SOCIETY"),
+            "module_society_desc" to ("လူဦးရေ၊ ပညာရေး၊ ကျန်းမာရေးနှင့် နိုင်ငံသားဖြစ်မှု" to "Population, education, healthcare and citizenship"),
+            "module_production" to ("ထုတ်လုပ်ရေးနှင့် စွမ်းအင်" to "PRODUCTION & ENERGY"),
+            "module_production_desc" to ("စားနပ်ရိက္ခာ၊ သယံဇာတ၊ လျှပ်စစ်နှင့် ပတ်ဝန်းကျင်" to "Food, resources, electricity and environment"),
+            "module_politics" to ("နိုင်ငံရေးနှင့် သတင်း" to "POLITICS & NEWS"),
+            "module_politics_desc" to ("ရွေးကောက်ပွဲ၊ တည်ငြိမ်မှု၊ ကမ္ဘာ့ဖြစ်ရပ်နှင့် သတင်းခေါင်းစဉ်" to "Elections, stability, world events and headlines")
         )
         val pair = values[key] ?: return key
         return if (my) pair.first else pair.second

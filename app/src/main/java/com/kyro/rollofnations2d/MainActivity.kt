@@ -112,6 +112,8 @@ class MainActivity:ComponentActivity() {
                 color=Muted,fontSize=9.sp)
             Text("${t("legislature")}: ${player.legislature.ifBlank { t("data_pending") }} • ${player.mostRecentElectionDate.ifBlank { t("not_available") }}",
                 color=Muted,fontSize=9.sp)
+            if(player.nextElectionDate.isNotBlank()) Text("${t("next_election")}: ${player.nextElectionDate}",
+                color=Accent,fontSize=9.sp)
             Text("${t("military_personnel")}: ${player.militaryPersonnel.ifBlank { t("not_available") }.take(160)}",
                 color=Muted,fontSize=9.sp)
             Text("${t("military_spending")}: ${player.militaryExpenditures.ifBlank { t("not_available") }.take(140)}",

@@ -47,14 +47,16 @@ class WorldCountryDataTest {
     @Test fun factbookPoliticalAndMilitarySnapshotCovers194Countries() {
         val political = CountryCatalog.starterCountries()
         assertEquals(194, political.count { it.politicalDataStatus == "factbook_snapshot_2026_01_22" })
-        assertEquals(1, political.count { it.id == "PSE" && it.politicalDataStatus == "unverified" })
+        assertEquals(1, political.count { it.id == "PSE" && it.politicalDataStatus == "partial_official_sources_2026" })
+        assertEquals(195, political.count { it.politicalDataYear == 2026 && it.headOfState.isNotBlank() && it.headOfGovernment.isNotBlank() })
         assertTrue(political.filter { it.politicalDataStatus.startsWith("factbook") }.all {
             it.politicalDataYear == 2026 && it.politicalDataSource.contains("2026-01-22") &&
                 it.government.isNotBlank() && it.headOfState.isNotBlank()
         })
-        assertTrue(political.filter { it.politicalDataStatus == "unverified" }.all {
-            it.leader == "Data pending" && it.government == "Data pending"
-        })
+        val palestine = political.first { it.id == "PSE" }
+        assertTrue(palestine.nextElectionDate.contains("2027-09-11"))
+        assertTrue(palestine.militaryBranches.contains("No conventional military"))
+        assertTrue(palestine.militaryPersonnel.contains("28,000"))
     }
 
     @Test fun turnCalendarHandlesMonthAndYearBoundaries() {

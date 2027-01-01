@@ -64,7 +64,7 @@ class GameEngine(context: Context) {
                     politicalParties=v.optString("politicalParties",""),
                     administrativeDivisions=v.optString("administrativeDivisions",""),
                     legislature=v.optString("legislature",""),
-                    mostRecentElectionDate=v.optString("mostRecentElectionDate",""),
+                    mostRecentElectionDate=v.optString("mostRecentElectionDate",""), nextElectionDate=v.optString("nextElectionDate",""),
                     militaryBranches=v.optString("militaryBranches",""),
                     militaryPersonnel=v.optString("militaryPersonnel",""),
                     militaryExpenditures=v.optString("militaryExpenditures",""),
@@ -149,7 +149,7 @@ class GameEngine(context: Context) {
             .put("headOfState",c.headOfState).put("headOfGovernment",c.headOfGovernment)
             .put("politicalDataYear",c.politicalDataYear).put("politicalDataSource",c.politicalDataSource)
             .put("politicalParties",c.politicalParties).put("administrativeDivisions",c.administrativeDivisions)
-            .put("legislature",c.legislature).put("mostRecentElectionDate",c.mostRecentElectionDate)
+            .put("legislature",c.legislature).put("mostRecentElectionDate",c.mostRecentElectionDate).put("nextElectionDate",c.nextElectionDate)
             .put("militaryBranches",c.militaryBranches).put("militaryPersonnel",c.militaryPersonnel)
             .put("militaryExpenditures",c.militaryExpenditures).put("militaryEquipment",c.militaryEquipment)
             .put("militaryServiceAge",c.militaryServiceAge).put("militaryDeployments",c.militaryDeployments)) }

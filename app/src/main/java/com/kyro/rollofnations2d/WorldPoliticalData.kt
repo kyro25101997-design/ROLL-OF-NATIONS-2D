@@ -201,6 +201,19 @@ object WorldPoliticalData {
         "ARE" to CountryPoliticalRecord("federation of monarchies", "President MUHAMMAD BIN ZAYID Al Nuhayyan (since 14 May 2022)", "Prime Minister and Co-Vice President MUHAMMAD BIN RASHID Al Maktum (since 5 January 2006)", "note: political parties are banned; all candidates run as independents", "7 emirates (imarat, singular - imarah); Abu Zaby (Abu Dhabi), 'Ajman, Al Fujayrah, Ash Shariqah (Sharjah), Dubayy (Dubai), Ra's al Khaymah, Umm al Qaywayn", "Federal National Council (Majlis Watani Itihadi)", "10/7/2023", "United Arab Emirates Armed Forces: Land Forces (Army), Navy, Air Force, Presidential Guard (includes special operations forces), National Guard (includes Coast Guard) (2025)", "approximately 65,000 active Armed Forces (45,000 Land Forces; 3,000 Navy; 5,000 Air Force; 12,000 Presidential Guard) (2025)", "[object Object]", "the military is equipped with mostly modern imported armaments, and a smaller amount of domestically produced weapons; foreign suppliers have included China, France, Germany, Israel, Italy, Russia, South Africa, South Korea, T&uuml;rkiye, and the US; the UAE's domestic defense industry produces or co-produces such items as armored vehicles, naval vessels, precision munitions, and unmanned aerial vehicles/drones for both internal use and export (2025)", "18-40 for voluntary service; 18-30 years of age for compulsory national service for men with a 36-month service obligation for those without a secondary education and 11 months for secondary school graduates; women may volunteer for national service (11-month service obligation regardless of education) (2025)", "maintains a few hundred troops in Somalia and Yemen (2025)")
  )
  fun applyAll(countries:List<Country>):List<Country> = countries.map { c ->
+  if (c.id == "PSE") return@map c.copy(
+   leader="Prime Minister Mohammad Mustafa (since March 2024)",
+   government="UN non-member observer State; Palestinian Authority exercises limited self-government in parts of the West Bank",
+   headOfState="President Mahmoud Abbas",
+   headOfGovernment="Prime Minister Mohammad Mustafa (since March 2024)",
+   politicalDataYear=2026,
+   politicalDataSource="Palestinian Presidency; Palestinian Prime Minister's Office; UN General Assembly President readout 2026-01-20; CIA Factbook West Bank profile",
+   politicalDataStatus="partial_official_sources_2026",
+   militaryBranches="No conventional military; Palestinian Authority maintains security and police forces operating in parts of the West Bank (CIA Factbook West Bank profile; 2024 source data).",
+   militaryPersonnel="Approximately 28,000 active PA police/security personnel, including about 11,500 National Security Forces (2024 estimate; CIA Factbook West Bank profile).",
+   militaryExpenditures="Not available in source",
+   nextElectionDate="2027-09-11 (presidential and legislative elections scheduled by decree 2026-10-10)"
+  )
   val r=records[c.id] ?: return@map c
   c.copy(leader=if(r.headOfGovernment.isBlank() || r.headOfGovernment.equals("none",true) || r.headOfGovernment.startsWith("The head of state leads",true)) r.headOfState else r.headOfGovernment,
             government=r.governmentType.ifBlank { c.government },headOfState=r.headOfState,headOfGovernment=r.headOfGovernment,politicalParties=r.politicalParties,administrativeDivisions=r.administrativeDivisions,legislature=r.legislature,mostRecentElectionDate=r.mostRecentElectionDate,militaryBranches=r.militaryBranches,militaryPersonnel=r.militaryPersonnel,militaryExpenditures=r.militaryExpenditures,militaryEquipment=r.militaryEquipment,militaryServiceAge=r.militaryServiceAge,militaryDeployments=r.militaryDeployments,politicalDataYear=2026,politicalDataSource="CIA World Factbook final edition 2026-01-22",politicalDataStatus="factbook_snapshot_2026_01_22")

@@ -11,4 +11,5 @@ class GameEngine(context:Context) {
  fun advanceTurn(s:GameState):GameState { val total=s.month+s.turnMonths; val n=s.copy(year=s.year+(total-1)/12,month=(total-1)%12+1,turn=s.turn+1,events=(s.events+WorldEvent("New turn","AI nations completed their turn.",s.month,s.year)).takeLast(20)); save(n); return n }
  fun setTurnLength(s:GameState,m:Int):GameState { val n=s.copy(turnMonths=m.coerceIn(1,12)); save(n); return n }
  fun setLanguage(s:GameState,l:String):GameState { val n=s.copy(language=if(l=="my") "my" else "en"); save(n); return n }
+ fun selectCountry(s:GameState,id:String):GameState { val n=s.copy(playerCountryId=id,countries=s.countries.map { it.copy(isPlayer=it.id==id) }); save(n); return n }
 }

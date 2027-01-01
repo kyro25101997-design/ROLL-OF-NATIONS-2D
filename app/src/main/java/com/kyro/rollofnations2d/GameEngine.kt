@@ -9,7 +9,7 @@ import kotlin.math.max
 class GameEngine(context: Context) {
     private val prefs = context.getSharedPreferences("roll_of_nations_save", Context.MODE_PRIVATE)
     private val saveKey = "state"
-    private val saveVersion = 3
+    private val saveVersion = 4
 
     fun load(): GameState {
         val raw = prefs.getString(saveKey, null) ?: return GameState()

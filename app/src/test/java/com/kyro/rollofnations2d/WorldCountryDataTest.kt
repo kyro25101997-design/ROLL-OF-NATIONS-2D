@@ -87,6 +87,29 @@ class WorldCountryDataTest {
         assertEquals(baseMyanmar.headOfState, upgradedMyanmar.headOfState)
     }
 
+    @Test fun fullSaveRefreshesStaticPoliticalDataButPreservesGameProgress() {
+        val defaults = CountryCatalog.starterCountries()
+        val oldRecords = defaults.map { country ->
+            if (country.id == "PSE") country.copy(
+                population = 123L, gdpBillions = 4.5, treasuryBillions = 7.5,
+                stability = 64, happiness = 61, ownerId = "USA",
+                headOfState = "Old saved leader", politicalDataStatus = "unverified"
+            ) else country
+        }
+        val migrated = CountrySaveMigration.merge(defaults, oldRecords)
+        val oldPse = oldRecords.first { it.id == "PSE" }
+        val newPse = migrated.first { it.id == "PSE" }
+        assertEquals(195, migrated.size)
+        assertEquals(oldPse.population, newPse.population)
+        assertEquals(oldPse.gdpBillions, newPse.gdpBillions, 0.0)
+        assertEquals(oldPse.treasuryBillions, newPse.treasuryBillions, 0.0)
+        assertEquals(oldPse.stability, newPse.stability)
+        assertEquals(oldPse.happiness, newPse.happiness)
+        assertEquals(oldPse.ownerId, newPse.ownerId)
+        assertEquals(defaults.first { it.id == "PSE" }.headOfState, newPse.headOfState)
+        assertEquals("partial_official_sources_2026", newPse.politicalDataStatus)
+    }
+
     @Test fun all59RequirementsHaveLocalizedTitles() {
         assertEquals(59, RuleCatalog.all.size)
         assertEquals(59, (1..59).count {

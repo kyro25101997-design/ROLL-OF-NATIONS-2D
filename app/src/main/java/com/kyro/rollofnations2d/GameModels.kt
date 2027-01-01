@@ -71,6 +71,7 @@ fun Country.displayName(language: String): String =
 
 fun Country.displayGovernment(language: String): String {
     if (language != "my") return government
+    if (id == "PSE") return "ကုလသမဂ္ဂအဖွဲ့ဝင်မဟုတ်သော လေ့လာသူနိုင်ငံ၊ ပါလက်စတိုင်းအာဏာပိုင်အဖွဲ့က အနောက်ဘက်ကမ်းဒေသအချို့ကို ကိုယ်ပိုင်အုပ်ချုပ်သည်"
     val g = government.lowercase()
     return when {
         "military regime" in g -> "စစ်အုပ်ချုပ်ရေးစနစ်"
@@ -143,10 +144,10 @@ data class GameState(
     val events: List<WorldEvent> = emptyList(),
     val difficulty: String = "Normal",
     val language: String = "en",
-    val schemaVersion: Int = 2,
+    val schemaVersion: Int = 4,
     val worldDataYear: Int = 2026,
-    val worldDataSource: String = "UN WPP 2024; World Bank WDI; IMF WEO Oct 2026; CIA Factbook 2026-01-22; CLDR; ODbL country metadata",
-    val worldDataStatus: String = "195_COUNTRIES_CORE_DATA_PARTIAL_POLITICS_194_FACTBOOK_SNAPSHOT"
+    val worldDataSource: String = "UN WPP 2024; World Bank WDI; IMF WEO Oct 2026; CIA Factbook 2026-01-22; Palestine Presidency/PMO 2026; CLDR; ODbL country metadata",
+    val worldDataStatus: String = "195_COUNTRIES_CORE_DATA_195_LEADERS_PARTIAL_POLITICS"
 ) {
     val playerCountry: Country? get() = countries.firstOrNull { it.id == playerCountryId }
 }
@@ -170,15 +171,22 @@ object TurnCalendar {
 object CountrySaveMigration {
     fun merge(defaults:List<Country>,saved:List<Country>):List<Country> {
         if(saved.isEmpty()) return defaults
-        if(saved.size>=defaults.size) return saved
         val savedById=saved.associateBy { it.id }
-        return defaults.map { base ->
+        val defaultIds=defaults.map { it.id }.toSet()
+        val hasFullCountrySet=defaultIds.all { savedById.containsKey(it) }
+        val merged=defaults.map { base ->
             savedById[base.id]?.let { old ->
-                base.copy(treasuryBillions=old.treasuryBillions,
+                base.copy(
+                    population=if(hasFullCountrySet) old.population.coerceAtLeast(0L) else base.population,
+                    gdpBillions=if(hasFullCountrySet) old.gdpBillions.coerceAtLeast(0.0) else base.gdpBillions,
+                    treasuryBillions=old.treasuryBillions.coerceAtLeast(0.0),
                     stability=old.stability.coerceIn(0,100),
-                    happiness=old.happiness.coerceIn(0,100),ownerId=old.ownerId)
+                    happiness=old.happiness.coerceIn(0,100),
+                    ownerId=old.ownerId.ifBlank { base.ownerId }
+                )
             } ?: base
         }
+        return merged + saved.filter { it.id !in defaultIds }
     }
 }
 

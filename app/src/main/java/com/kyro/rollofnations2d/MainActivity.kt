@@ -96,38 +96,38 @@ class MainActivity:ComponentActivity() {
             }
             Text("${t("capital")}: ${player.capital}  •  ${t("population")}: ${player.population}",
                 color=Muted,fontSize=11.sp)
-            Text("${t("government")}: ${player.government}  •  ${t("leader")}: ${player.leader}",
+            Text("${t("government")}: ${player.displayGovernment(state.language)}  •  ${t("leader")}: ${player.leader}",
                 color=Muted,fontSize=10.sp)
-            Text("${t("head_of_state")}: ${player.headOfState.ifBlank { "Data pending" }}",
+            Text("${t("head_of_state")}: ${player.headOfState.ifBlank { t("data_pending") }}",
                 color=Muted,fontSize=10.sp)
-            Text("${t("head_of_government")}: ${player.headOfGovernment.ifBlank { "Data pending" }}",
+            Text("${t("head_of_government")}: ${player.headOfGovernment.ifBlank { t("data_pending") }}",
                 color=Muted,fontSize=10.sp)
-            Text("${t("political_parties")}: ${player.politicalParties.ifBlank { "Data pending" }.take(220)}",
+            Text("${t("political_parties")}: ${player.politicalParties.ifBlank { t("data_pending") }.take(220)}",
                 color=Muted,fontSize=9.sp)
-            Text("${t("military_data")}: ${player.militaryBranches.ifBlank { "Data pending" }.take(180)}",
+            Text("${t("military_data")}: ${player.militaryBranches.ifBlank { t("data_pending") }.take(180)}",
                 color=Muted,fontSize=9.sp)
             Text("${t("gdp")}: $ ${player.gdpBillions}B  •  ${t("area")}: ${player.areaKm2} km²",
                 color=Muted,fontSize=11.sp)
-            Text("${t("sample_data")}: ${player.dataStatus.uppercase()}  •  POP/GDP: ${player.populationDataYear}/${if(player.gdpDataYear>0) player.gdpDataYear else "N/A"}",
+            Text("${t("sample_data")}: ${player.dataStatus.uppercase()}  •  POP/GDP: ${player.populationDataYear}/${if(player.gdpDataYear>0) player.gdpDataYear else t("not_available")}",
                 color=Accent,fontSize=9.sp)
             Text("${t("population_source")}: UN WPP 2024 • 2026 medium projection",
                 color=Muted,fontSize=9.sp)
-            Text("${t("gdp_source")}: World Bank WDI • ${if(player.gdpDataYear>0) player.gdpDataYear else "Unavailable"}",
+            Text("${t("gdp_source")}: World Bank WDI • ${if(player.gdpDataYear>0) player.gdpDataYear else t("not_available")}",
                 color=Muted,fontSize=9.sp)
-            Text("${t("forecast_source")}: IMF WEO • ${if(player.forecastDataYear>0) player.forecastDataYear else "Unavailable"}",
+            Text("${t("forecast_source")}: IMF WEO • ${if(player.forecastDataYear>0) player.forecastDataYear else t("not_available")}",
                 color=Muted,fontSize=9.sp)
             Text("${t("political_source")}: ${player.politicalDataStatus.uppercase()} • ${player.politicalDataYear}",
                 color=Accent,fontSize=9.sp)
-            Text(player.politicalDataSource.ifBlank { "Political data not verified" },
+            Text(player.politicalDataSource.ifBlank { t("data_pending") },
                 color=Muted,fontSize=9.sp)
         }
         Text(t("modules"),color=Accent,fontSize=12.sp,fontWeight=FontWeight.Bold)
-        ModuleCard("WORLD MAP","Country dataset and interactive map integration pending")
-        ModuleCard("MILITARY","Army / Navy / Air Force • readiness • operations")
-        ModuleCard("FINANCE & ECONOMY","Treasury • revenue • expenses • debt • trade")
-        ModuleCard("DIPLOMACY","Alliances • treaties • relations • organizations")
-        ModuleCard("SOCIETY","Population • education • healthcare • citizenship")
-        ModuleCard("PRODUCTION & ENERGY","Food • resources • electricity • environment")
+        ModuleCard(t("module_world_map"),t("module_world_map_desc"))
+        ModuleCard(t("module_military"),t("module_military_desc"))
+        ModuleCard(t("module_finance"),t("module_finance_desc"))
+        ModuleCard(t("module_diplomacy"),t("module_diplomacy_desc"))
+        ModuleCard(t("module_society"),t("module_society_desc"))
+        ModuleCard(t("module_production"),t("module_production_desc"))
         PanelCard {
             Text(t("finance"),color=Accent,fontWeight=FontWeight.Bold)
             Text("${t("treasury")}: $ ${player.treasuryBillions}B",color=Color.White,fontSize=13.sp)
@@ -135,7 +135,7 @@ class MainActivity:ComponentActivity() {
                 color=Muted,fontSize=11.sp)
             Text("${t("population")}: ${player.population}",color=Muted,fontSize=11.sp)
         }
-        ModuleCard("POLITICS & NEWS","Elections • stability • world events • headlines")
+        ModuleCard(t("module_politics"),t("module_politics_desc"))
         PanelCard {
             Text(t("news"),color=Accent,fontWeight=FontWeight.Bold)
             if(state.events.isEmpty()) Text(t("no_news"),color=Muted,fontSize=11.sp)
@@ -153,7 +153,7 @@ class MainActivity:ComponentActivity() {
             Text(t("requirements"),color=Accent,fontWeight=FontWeight.Bold)
             Text(t("requirements_desc"),color=Muted,fontSize=11.sp)
             RuleCatalog.all.forEach { rule ->
-                Text("${rule.number.toString().padStart(2,'0')}. ${rule.title}",
+                Text("${rule.number.toString().padStart(2,'0')}. ${RuleCatalog.displayTitle(rule,state.language)}",
                     color=Color(0xFFD7DED3),fontSize=10.sp)
             }
         }

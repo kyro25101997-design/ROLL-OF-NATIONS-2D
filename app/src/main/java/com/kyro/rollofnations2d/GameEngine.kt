@@ -57,7 +57,20 @@ class GameEngine(context: Context) {
                     governmentBalancePercent2026=v.optNullableDouble("governmentBalancePercent2026"),
                     unemploymentForecast2026=v.optNullableDouble("unemploymentForecast2026"),
                     forecastDataYear=v.optInt("forecastDataYear").coerceAtLeast(0),
-                    politicalDataStatus=v.optString("politicalDataStatus","unverified")
+                    politicalDataStatus=v.optString("politicalDataStatus","unverified"),
+                    headOfState=v.optString("headOfState",""), headOfGovernment=v.optString("headOfGovernment",""),
+                    politicalDataYear=v.optInt("politicalDataYear").coerceAtLeast(0),
+                    politicalDataSource=v.optString("politicalDataSource",""),
+                    politicalParties=v.optString("politicalParties",""),
+                    administrativeDivisions=v.optString("administrativeDivisions",""),
+                    legislature=v.optString("legislature",""),
+                    mostRecentElectionDate=v.optString("mostRecentElectionDate",""),
+                    militaryBranches=v.optString("militaryBranches",""),
+                    militaryPersonnel=v.optString("militaryPersonnel",""),
+                    militaryExpenditures=v.optString("militaryExpenditures",""),
+                    militaryEquipment=v.optString("militaryEquipment",""),
+                    militaryServiceAge=v.optString("militaryServiceAge",""),
+                    militaryDeployments=v.optString("militaryDeployments","")
                 )
             }.distinctBy { it.id }
         }.orEmpty()
@@ -146,7 +159,14 @@ class GameEngine(context: Context) {
             .put("governmentDebtPercent2026",c.governmentDebtPercent2026 ?: JSONObject.NULL)
             .put("governmentBalancePercent2026",c.governmentBalancePercent2026 ?: JSONObject.NULL)
             .put("unemploymentForecast2026",c.unemploymentForecast2026 ?: JSONObject.NULL)
-            .put("forecastDataYear",c.forecastDataYear).put("politicalDataStatus",c.politicalDataStatus)) }
+            .put("forecastDataYear",c.forecastDataYear).put("politicalDataStatus",c.politicalDataStatus)
+            .put("headOfState",c.headOfState).put("headOfGovernment",c.headOfGovernment)
+            .put("politicalDataYear",c.politicalDataYear).put("politicalDataSource",c.politicalDataSource)
+            .put("politicalParties",c.politicalParties).put("administrativeDivisions",c.administrativeDivisions)
+            .put("legislature",c.legislature).put("mostRecentElectionDate",c.mostRecentElectionDate)
+            .put("militaryBranches",c.militaryBranches).put("militaryPersonnel",c.militaryPersonnel)
+            .put("militaryExpenditures",c.militaryExpenditures).put("militaryEquipment",c.militaryEquipment)
+            .put("militaryServiceAge",c.militaryServiceAge).put("militaryDeployments",c.militaryDeployments)) }
         val events=JSONArray()
         s.events.takeLast(100).forEach { e -> events.put(JSONObject().put("title",e.title).put("detail",e.detail).put("month",e.month).put("year",e.year)) }
         val cities=JSONArray()

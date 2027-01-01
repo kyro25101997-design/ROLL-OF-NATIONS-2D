@@ -18,7 +18,7 @@ Playable core country set: 195 (193 UN Member States + State of Palestine + Holy
 - UN population 2026 medium-variant projection: 195/195 core countries.
 - World Bank GDP current US$: 193/195; DPR Korea and Holy See have no included value.
 - IMF WEO 2026 macro forecast fields: 185/195; ten countries have no included WEO record.
-- Current 2026 leader, government formation/type, political parties, military inventory and current armed-forces strength: not yet verified/loaded. These fields remain marked `unverified`; do not treat placeholders as facts.
+- CIA Factbook political/military snapshot: 194/195 core countries, edition dated 2026-01-22. State of Palestine remains unverified because no matching sovereign profile is supplied by this Factbook dataset. Later leadership transitions in 2026 may not be reflected. All fields carry the snapshot source date; detailed live order of battle, unit-level equipment, current deployments and exact branch-by-branch strength still need separate sources.
 - Territory and dependency records outside the 195-country playable set are not included in the core 195 list. They should be added as a separate territories layer rather than silently counted as sovereign countries.
 
 ## Important modelling notes
@@ -27,4 +27,4 @@ Playable core country set: 195 (193 UN Member States + State of Palestine + Holy
 - `gdpDataYear` is the latest available actual/estimated WDI observation year for that country; it is not necessarily 2026.
 - IMF fields are tagged with `forecastDataYear=2026`.
 - `gdpBillions` is current US dollars expressed in billions.
-- Country metadata source is ODbL-1.0 and the derived country database must remain available under ODbL-1.0 or a compatible share-alike license. UN and World Bank attributions are retained here. IMF data redistribution and commercial use must comply with IMF data terms; obtain permission where required.
+- Country metadata source is ODbL-1.0 and the derived country database must remain available under ODbL-1.0 or a compatible share-alike license. UN, World Bank, CLDR and CIA Factbook attributions/licenses are retained here. IMF data redistribution and commercial use must comply with IMF data terms; obtain permission where required.

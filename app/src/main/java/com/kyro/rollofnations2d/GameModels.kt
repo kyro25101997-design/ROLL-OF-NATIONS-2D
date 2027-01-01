@@ -24,8 +24,35 @@ data class Country(
     val currency: String = "USD",
     val populationDataYear: Int = 0,
     val gdpDataYear: Int = 0,
-    val dataStatus: String = "sample"
+    val dataStatus: String = "sample",
+    val iso2: String = "",
+    val officialName: String = name,
+    val nameMy: String = name,
+    val subregion: String = "",
+    val currencyName: String = "",
+    val languages: List<String> = emptyList(),
+    val callingCode: String = "",
+    val latitude: Double? = null,
+    val longitude: Double? = null,
+    val landlocked: Boolean = false,
+    val borders: List<String> = emptyList(),
+    val births2026: Long = 0,
+    val deaths2026: Long = 0,
+    val netMigration2026: Long = 0,
+    val fertilityRate2026: Double? = null,
+    val lifeExpectancy2026: Double? = null,
+    val medianAge2026: Double? = null,
+    val gdpGrowthForecast2026: Double? = null,
+    val inflationForecast2026: Double? = null,
+    val governmentDebtPercent2026: Double? = null,
+    val governmentBalancePercent2026: Double? = null,
+    val unemploymentForecast2026: Double? = null,
+    val forecastDataYear: Int = 0,
+    val politicalDataStatus: String = "unverified"
 )
+
+fun Country.displayName(language: String): String =
+    if (language == "my" && nameMy.isNotBlank()) nameMy else name
 
 data class MilitaryForces(
     val army: Long = 0, val navy: Long = 0, val airForce: Long = 0,
@@ -80,31 +107,15 @@ data class GameState(
     val language: String = "en",
     val schemaVersion: Int = 2,
     val worldDataYear: Int = 2026,
-    val worldDataSource: String = "UN WPP 2024 / World Bank WDI; country-level snapshot pending",
-    val worldDataStatus: String = "incomplete"
+    val worldDataSource: String = "UN WPP 2024; World Bank WDI; IMF WEO Oct 2026; ODbL country metadata",
+    val worldDataStatus: String = "195_COUNTRIES_CORE_DATA_PARTIAL_POLITICS"
 ) {
     val playerCountry: Country? get() = countries.firstOrNull { it.id == playerCountryId }
 }
 
-/** Starter records are explicitly marked sample until the complete sourced world dataset is integrated. */
+/** Complete 195-country baseline. */
 object CountryCatalog {
-    fun starterCountries() = listOf(
-        Country("MMR", "Myanmar", "Naypyidaw", flag = "🇲🇲", isPlayer = true,
-            population = 54_000_000, gdpBillions = 64.0, areaKm2 = 676_578, treasuryBillions = 2.0,
-            iso3 = "MMR", region = "Asia", populationDataYear = 2025, gdpDataYear = 2025),
-        Country("USA", "United States", "Washington, D.C.", flag = "🇺🇸", population = 340_000_000,
-            gdpBillions = 28_700.0, areaKm2 = 9_833_520, treasuryBillions = 800.0,
-            iso3 = "USA", region = "Americas", populationDataYear = 2025, gdpDataYear = 2025),
-        Country("CHN", "China", "Beijing", flag = "🇨🇳", population = 1_409_000_000,
-            gdpBillions = 17_900.0, areaKm2 = 9_596_961, treasuryBillions = 600.0,
-            iso3 = "CHN", region = "Asia", populationDataYear = 2025, gdpDataYear = 2025),
-        Country("IND", "India", "New Delhi", flag = "🇮🇳", population = 1_430_000_000,
-            gdpBillions = 3_900.0, areaKm2 = 3_287_263, treasuryBillions = 120.0,
-            iso3 = "IND", region = "Asia", populationDataYear = 2025, gdpDataYear = 2025),
-        Country("RUS", "Russia", "Moscow", flag = "🇷🇺", population = 144_000_000,
-            gdpBillions = 2_200.0, areaKm2 = 17_098_246, treasuryBillions = 250.0,
-            iso3 = "RUS", region = "Europe/Asia", populationDataYear = 2025, gdpDataYear = 2025)
-    )
+    fun starterCountries(): List<Country> = WorldCountryData.countries
 }
 
 data class RuleInfo(val number: Int, val title: String, val detail: String)
@@ -165,9 +176,14 @@ object CoreStrings {
             "requirements_desc" to ("သတ်မှတ်ထားသော စည်းမျဉ်းအားလုံးကို စစ်ဆေးရန် စာရင်းထဲ ထည့်ထားသည်။" to "All 59 agreed requirements are registered in the project checklist."),
             "save" to ("ဂိမ်းသိမ်းမယ်" to "SAVE GAME"),
             "systems" to ("အော့ဖ်လိုင်း တစ်ဦးတည်းကစားမှု" to "OFFLINE SINGLE PLAYER"),
-            "sample_data" to ("နမူနာဒေတာ" to "SAMPLE DATA"),
+            "sample_data" to ("ဒေတာလွှမ်းခြုံမှု" to "DATA COVERAGE"),
             "data_status" to ("ကမ္ဘာ့ဒေတာအခြေအနေ" to "WORLD DATA STATUS"),
-            "data_incomplete" to ("နိုင်ငံဒေတာ အပြည့်အစုံ မထည့်ရသေးပါ။" to "Full country dataset not integrated yet.")
+            "data_incomplete" to ("ခေါင်းဆောင်နဲ့ နိုင်ငံရေးဒေတာကို နိုင်ငံအလိုက် ထပ်မံအတည်ပြုရန် ကျန်ရှိသည်။" to "Leaders and political details still require country-by-country verification."),
+            "countries_loaded" to ("နိုင်ငံများ ထည့်သွင်းပြီး" to "COUNTRIES LOADED"),
+            "population_source" to ("လူဦးရေဒေတာ" to "POPULATION DATA"),
+            "gdp_source" to ("GDP ဒေတာ" to "GDP DATA"),
+            "forecast_source" to ("စီးပွားရေးခန့်မှန်းချက်" to "ECONOMIC FORECAST"),
+            "political_source" to ("နိုင်ငံရေးဒေတာ" to "POLITICAL DATA")
         )
         val pair = values[key] ?: return key
         return if (my) pair.first else pair.second

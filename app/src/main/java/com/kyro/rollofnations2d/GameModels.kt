@@ -197,7 +197,11 @@ object CoreStrings {
             "population_source" to ("လူဦးရေဒေတာ" to "POPULATION DATA"),
             "gdp_source" to ("GDP ဒေတာ" to "GDP DATA"),
             "forecast_source" to ("စီးပွားရေးခန့်မှန်းချက်" to "ECONOMIC FORECAST"),
-            "political_source" to ("နိုင်ငံရေးဒေတာ" to "POLITICAL DATA")
+            "political_source" to ("နိုင်ငံရေးဒေတာ" to "POLITICAL DATA"),
+            "head_of_state" to ("နိုင်ငံ့အကြီးအကဲ" to "HEAD OF STATE"),
+            "head_of_government" to ("အစိုးရအကြီးအကဲ" to "HEAD OF GOVERNMENT"),
+            "political_parties" to ("နိုင်ငံရေးပါတီများ" to "POLITICAL PARTIES"),
+            "military_data" to ("စစ်ရေးအချက်အလက်" to "MILITARY DATA")
         )
         val pair = values[key] ?: return key
         return if (my) pair.first else pair.second

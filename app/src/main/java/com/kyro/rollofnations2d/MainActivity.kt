@@ -52,7 +52,7 @@ class MainActivity:ComponentActivity() {
    }
    Text("Capital: ${player.capital}  •  Population: ${player.population}",color=Muted,fontSize=11.sp)
    Text("Government: ${player.government}  •  Leader: ${player.leader}",color=Muted,fontSize=10.sp)
-   Text("GDP: $${player.gdpBillions}B  •  Area: ${player.areaKm2} km²",color=Muted,fontSize=11.sp)
+   Text("GDP: \${player.gdpBillions}B  •  Area: ${player.areaKm2} km²",color=Muted,fontSize=11.sp)
   }
   Text(if(my) "အဓိကစနစ်များ" else "COMMAND MODULES",color=Accent,fontSize=12.sp,fontWeight=FontWeight.Bold)
   ModuleCard("WORLD MAP","Country data foundation • interactive map planned")

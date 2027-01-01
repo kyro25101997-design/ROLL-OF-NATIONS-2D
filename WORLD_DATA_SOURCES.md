@@ -1,0 +1,27 @@
+# World Data Sources and Coverage
+
+Snapshot compiled: 2027-01-01  
+Playable core country set: 195 (193 UN Member States + State of Palestine + Holy See).
+
+## Included country baseline
+
+- Country names, official names, ISO alpha-2/alpha-3 codes, capital, region/subregion, area, flag emoji, currencies, languages, calling codes, coordinates, landlocked status and land borders: [mledoze/countries](https://github.com/mledoze/countries), ISO 3166-1 data. This is a derivative database under ODbL-1.0; see `licenses/ODbL-1.0.txt`. Attribution: Mohammed Le Doze and contributors.
+- Population, births, deaths, net migration, fertility, life expectancy and median age for 2026: UN DESA Population Division, *World Population Prospects 2024*, medium variant, 1 July 2026 projection. The population file used is the `datasets/world-population-prospects` redistribution, which credits UN DESA and applies the January 2026 Togo correction. Values from 2024 onward are projections, not observed counts. License: CC BY 3.0 IGO. Source: https://population.un.org/wpp/
+- GDP: latest available World Bank World Development Indicators value for indicator `NY.GDP.MKTP.CD` (GDP, current US$), using the newest observation available up to 2025 for each country. Observation year is stored per country and varies. Missing values are not fabricated. License: CC BY 4.0. Source: https://data.worldbank.org/indicator/NY.GDP.MKTP.CD
+- 2026 macroeconomic forecasts: IMF *World Economic Outlook*, October 2026 edition, including GDP growth, inflation, general government gross debt, government balance and unemployment where published. Values are forecasts/estimates, not final actual results; blanks remain unavailable. Source: https://www.imf.org/en/Publications/WEO/weo-database/2026/October
+
+## Coverage audit
+
+- UN population 2026 medium-variant projection: 195/195 core countries.
+- World Bank GDP current US$: 193/195; DPR Korea and Holy See have no included value.
+- IMF WEO 2026 macro forecast fields: 185/195; ten countries have no included WEO record.
+- Current 2026 leader, government formation/type, political parties, military inventory and current armed-forces strength: not yet verified/loaded. These fields remain marked `unverified`; do not treat placeholders as facts.
+- Territory and dependency records outside the 195-country playable set are not included in the core 195 list. They should be added as a separate territories layer rather than silently counted as sovereign countries.
+
+## Important modelling notes
+
+- `populationDataYear=2026` means a UN medium-variant projection for 1 July 2026.
+- `gdpDataYear` is the latest available actual/estimated WDI observation year for that country; it is not necessarily 2026.
+- IMF fields are tagged with `forecastDataYear=2026`.
+- `gdpBillions` is current US dollars expressed in billions.
+- Country metadata source is ODbL-1.0 and the derived country database must remain available under ODbL-1.0 or a compatible share-alike license. UN and World Bank attributions are retained here. IMF data redistribution and commercial use must comply with IMF data terms; obtain permission where required.

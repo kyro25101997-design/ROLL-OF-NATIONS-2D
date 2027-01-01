@@ -217,8 +217,11 @@ class GameEngine(context: Context) {
                 stability=(c.stability+if(gdpRate>=0) 1 else -1).coerceIn(0,100),
                 happiness=(c.happiness+if(gdpRate>=0) 1 else -1).coerceIn(0,100))
         }
-        val event=WorldEvent("Turn ${state.turn+1}: World simulation",
-            "The player nation and ${(updated.size-1).coerceAtLeast(0)} AI nations completed the turn using the loaded 2026 demographic and macroeconomic baseline.",month,year)
+        val eventTitle = if(state.language=="my") "အလှည့် ${state.turn+1}: ကမ္ဘာ့အခြေအနေ" else "Turn ${state.turn+1}: World simulation"
+        val eventDetail = if(state.language=="my")
+            "Player နိုင်ငံနှင့် AI နိုင်ငံ ${(updated.size-1).coerceAtLeast(0)} နိုင်ငံတို့သည် ၂၀၂၆ လူဦးရေနှင့် စီးပွားရေးအခြေခံဒေတာအပေါ် မူတည်၍ အလှည့်ပြီးဆုံးခဲ့သည်။"
+        else "The player nation and ${(updated.size-1).coerceAtLeast(0)} AI nations completed the turn using the loaded 2026 demographic and macroeconomic baseline."
+        val event=WorldEvent(eventTitle,eventDetail,month,year)
         return state.copy(year=year,month=month,turn=state.turn+1,countries=updated,
             events=(state.events+event).takeLast(100),schemaVersion=saveVersion).also { save(it) }
     }

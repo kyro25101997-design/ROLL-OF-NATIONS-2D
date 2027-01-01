@@ -74,22 +74,8 @@ class GameEngine(context: Context) {
                 )
             }.distinctBy { it.id }
         }.orEmpty()
-        // Upgrade older saves that only contained the five starter nations.
-        // Preserve mutable gameplay state, but refresh the static 2026 baseline.
-        val countries = when {
-            parsedCountries.isEmpty() -> defaults.countries
-            parsedCountries.size < defaults.countries.size -> {
-                val savedById = parsedCountries.associateBy { it.id }
-                defaults.countries.map { base ->
-                    savedById[base.id]?.let { old ->
-                        base.copy(treasuryBillions=old.treasuryBillions,
-                            stability=old.stability.coerceIn(0,100),
-                            happiness=old.happiness.coerceIn(0,100), ownerId=old.ownerId)
-                    } ?: base
-                }
-            }
-            else -> parsedCountries
-        }
+        // Upgrade legacy saves to the current 195-country sourced baseline.
+        val countries = CountrySaveMigration.merge(defaults.countries,parsedCountries)
         val playerId = json.optString("playerCountryId",defaults.playerCountryId)
             .takeIf { id -> countries.any { it.id==id } } ?: countries.first().id
         val normalized = countries.map { it.copy(isPlayer=it.id==playerId) }
@@ -198,9 +184,9 @@ class GameEngine(context: Context) {
     /** Prototype turn resolver: update the player and AI countries, then persist the resulting state. */
     fun advanceTurn(state: GameState): GameState {
         val months=state.turnMonths.validMonths()
-        val total=state.month+months
-        val year=state.year+(total-1)/12
-        val month=(total-1)%12+1
+        val nextDate=TurnCalendar.advance(state.year,state.month,state.turn,months)
+        val year=nextDate.year
+        val month=nextDate.month
         val years=months/12.0
         val updated=state.countries.map { c ->
             val hasDemographicData = c.births2026 > 0 || c.deaths2026 > 0
@@ -217,12 +203,12 @@ class GameEngine(context: Context) {
                 stability=(c.stability+if(gdpRate>=0) 1 else -1).coerceIn(0,100),
                 happiness=(c.happiness+if(gdpRate>=0) 1 else -1).coerceIn(0,100))
         }
-        val eventTitle = if(state.language=="my") "အလှည့် ${state.turn+1}: ကမ္ဘာ့အခြေအနေ" else "Turn ${state.turn+1}: World simulation"
+        val eventTitle = if(state.language=="my") "အလှည့် ${nextDate.turn}: ကမ္ဘာ့အခြေအနေ" else "Turn ${nextDate.turn}: World simulation"
         val eventDetail = if(state.language=="my")
             "Player နိုင်ငံနှင့် AI နိုင်ငံ ${(updated.size-1).coerceAtLeast(0)} နိုင်ငံတို့သည် ၂၀၂၆ လူဦးရေနှင့် စီးပွားရေးအခြေခံဒေတာအပေါ် မူတည်၍ အလှည့်ပြီးဆုံးခဲ့သည်။"
         else "The player nation and ${(updated.size-1).coerceAtLeast(0)} AI nations completed the turn using the loaded 2026 demographic and macroeconomic baseline."
         val event=WorldEvent(eventTitle,eventDetail,month,year)
-        return state.copy(year=year,month=month,turn=state.turn+1,countries=updated,
+        return state.copy(year=year,month=month,turn=nextDate.turn,countries=updated,
             events=(state.events+event).takeLast(100),schemaVersion=saveVersion).also { save(it) }
     }
 

@@ -120,8 +120,8 @@ class GameEngine(context: Context) {
             cities=cities.ifEmpty { defaults.cities },events=events,difficulty=json.optString("difficulty","Normal"),
             language=json.optString("language","en").languageCode(),schemaVersion=saveVersion,
             worldDataYear=json.optInt("worldDataYear",2026).coerceAtLeast(1900),
-            worldDataSource=json.optString("worldDataSource",defaults.worldDataSource),
-            worldDataStatus=json.optString("worldDataStatus","incomplete")
+            worldDataSource=if(parsedCountries.size < defaults.countries.size) defaults.worldDataSource else json.optString("worldDataSource",defaults.worldDataSource),
+            worldDataStatus=if(parsedCountries.size < defaults.countries.size) defaults.worldDataStatus else json.optString("worldDataStatus",defaults.worldDataStatus)
         )
     }
 

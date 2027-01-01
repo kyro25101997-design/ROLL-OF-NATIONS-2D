@@ -155,6 +155,32 @@ object CountryCatalog {
     fun starterCountries(): List<Country> = WorldPoliticalData.applyAll(WorldCountryData.countries)
 }
 
+data class TurnDate(val year:Int,val month:Int,val turn:Int)
+
+object TurnCalendar {
+    private val supportedLengths = setOf(1,3,6,12)
+    fun advance(year:Int,month:Int,turn:Int,months:Int):TurnDate {
+        val step=if(months in supportedLengths) months else 1
+        val total=(month.coerceIn(1,12)-1)+step
+        return TurnDate((year.coerceIn(1,9999)+total/12).coerceAtMost(9999),total%12+1,turn+1)
+    }
+}
+
+object CountrySaveMigration {
+    fun merge(defaults:List<Country>,saved:List<Country>):List<Country> {
+        if(saved.isEmpty()) return defaults
+        if(saved.size>=defaults.size) return saved
+        val savedById=saved.associateBy { it.id }
+        return defaults.map { base ->
+            savedById[base.id]?.let { old ->
+                base.copy(treasuryBillions=old.treasuryBillions,
+                    stability=old.stability.coerceIn(0,100),
+                    happiness=old.happiness.coerceIn(0,100),ownerId=old.ownerId)
+            } ?: base
+        }
+    }
+}
+
 data class RuleInfo(val number: Int, val title: String, val detail: String)
 object RuleCatalog {
     val all = listOf(

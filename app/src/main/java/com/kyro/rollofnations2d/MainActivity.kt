@@ -100,7 +100,15 @@ class MainActivity:ComponentActivity() {
                 color=Muted,fontSize=10.sp)
             Text("${t("gdp")}: $ ${player.gdpBillions}B  •  ${t("area")}: ${player.areaKm2} km²",
                 color=Muted,fontSize=11.sp)
-            Text("${t("sample_data")}: ${player.dataStatus.uppercase()}  •  POP/GDP: ${player.populationDataYear}/${player.gdpDataYear}",
+            Text("${t("sample_data")}: ${player.dataStatus.uppercase()}  •  POP/GDP: ${player.populationDataYear}/${if(player.gdpDataYear>0) player.gdpDataYear else "N/A"}",
+                color=Accent,fontSize=9.sp)
+            Text("${t("population_source")}: UN WPP 2024 • 2026 medium projection",
+                color=Muted,fontSize=9.sp)
+            Text("${t("gdp_source")}: World Bank WDI • ${if(player.gdpDataYear>0) player.gdpDataYear else "Unavailable"}",
+                color=Muted,fontSize=9.sp)
+            Text("${t("forecast_source")}: IMF WEO • ${if(player.forecastDataYear>0) player.forecastDataYear else "Unavailable"}",
+                color=Muted,fontSize=9.sp)
+            Text("${t("political_source")}: ${player.politicalDataStatus.uppercase()}",
                 color=Accent,fontSize=9.sp)
         }
         Text(t("modules"),color=Accent,fontSize=12.sp,fontWeight=FontWeight.Bold)

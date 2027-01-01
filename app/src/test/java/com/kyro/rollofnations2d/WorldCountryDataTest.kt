@@ -33,6 +33,17 @@ class WorldCountryDataTest {
         })
     }
 
+    @Test fun everyCountryHasBurmeseLocalizedName() {
+        assertEquals(195, countries.count { it.nameMy.isNotBlank() })
+    }
+
+    @Test fun newGameStartsWithAllCountriesAndMyanmarSelected() {
+        val state = GameState()
+        assertEquals(195, state.countries.size)
+        assertEquals("MMR", state.playerCountryId)
+        assertEquals("MMR", state.playerCountry?.id)
+    }
+
     @Test fun politicalDataIsNeverInvented() {
         assertTrue(countries.all { it.politicalDataStatus == "unverified" })
         assertTrue(countries.all { it.leader == "Data pending" && it.government == "Data pending" })

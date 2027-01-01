@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.weight
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -90,9 +89,9 @@ private fun CommandScreen() {
                 )
                 Spacer(Modifier.height(8.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    StatCard("MODE", "OFFLINE")
-                    StatCard("TURN", "01 / 2026")
-                    StatCard("STATUS", "READY")
+                    StatCard("MODE", "OFFLINE", Modifier.weight(1f))
+                    StatCard("TURN", "01 / 2026", Modifier.weight(1f))
+                    StatCard("STATUS", "READY", Modifier.weight(1f))
                 }
             }
         }
@@ -116,10 +115,9 @@ private fun CommandScreen() {
 }
 
 @Composable
-private fun StatCard(label: String, value: String) {
+private fun StatCard(label: String, value: String, modifier: Modifier) {
     Column(
-        modifier = Modifier
-            .weight(1f)
+        modifier = modifier
             .background(Color(0xFF273329), RoundedCornerShape(10.dp))
             .padding(10.dp)
     ) {

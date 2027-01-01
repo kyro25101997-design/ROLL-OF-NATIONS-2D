@@ -202,6 +202,7 @@ object WorldPoliticalData {
  )
  fun applyAll(countries:List<Country>):List<Country> = countries.map { c ->
   val r=records[c.id] ?: return@map c
-  c.copy(leader=r.headOfGovernment.ifBlank { r.headOfState },government=r.governmentType.ifBlank { c.government },headOfState=r.headOfState,headOfGovernment=r.headOfGovernment,politicalParties=r.politicalParties,administrativeDivisions=r.administrativeDivisions,legislature=r.legislature,mostRecentElectionDate=r.mostRecentElectionDate,militaryBranches=r.militaryBranches,militaryPersonnel=r.militaryPersonnel,militaryExpenditures=r.militaryExpenditures,militaryEquipment=r.militaryEquipment,militaryServiceAge=r.militaryServiceAge,militaryDeployments=r.militaryDeployments,politicalDataYear=2026,politicalDataSource="CIA World Factbook final edition 2026-01-22",politicalDataStatus="factbook_snapshot_2026_01_22")
+  c.copy(leader=if(r.headOfGovernment.isBlank() || r.headOfGovernment.equals("none",true) || r.headOfGovernment.startsWith("The head of state leads",true)) r.headOfState else r.headOfGovernment,
+            government=r.governmentType.ifBlank { c.government },headOfState=r.headOfState,headOfGovernment=r.headOfGovernment,politicalParties=r.politicalParties,administrativeDivisions=r.administrativeDivisions,legislature=r.legislature,mostRecentElectionDate=r.mostRecentElectionDate,militaryBranches=r.militaryBranches,militaryPersonnel=r.militaryPersonnel,militaryExpenditures=r.militaryExpenditures,militaryEquipment=r.militaryEquipment,militaryServiceAge=r.militaryServiceAge,militaryDeployments=r.militaryDeployments,politicalDataYear=2026,politicalDataSource="CIA World Factbook final edition 2026-01-22",politicalDataStatus="factbook_snapshot_2026_01_22")
  }
 }

@@ -44,9 +44,17 @@ class WorldCountryDataTest {
         assertEquals("MMR", state.playerCountry?.id)
     }
 
-    @Test fun politicalDataIsNeverInvented() {
-        assertTrue(countries.all { it.politicalDataStatus == "unverified" })
-        assertTrue(countries.all { it.leader == "Data pending" && it.government == "Data pending" })
+    @Test fun factbookPoliticalAndMilitarySnapshotCovers194Countries() {
+        val political = CountryCatalog.starterCountries()
+        assertEquals(194, political.count { it.politicalDataStatus == "factbook_snapshot_2026_01_22" })
+        assertEquals(1, political.count { it.id == "PSE" && it.politicalDataStatus == "unverified" })
+        assertTrue(political.filter { it.politicalDataStatus.startsWith("factbook") }.all {
+            it.politicalDataYear == 2026 && it.politicalDataSource.contains("2026-01-22") &&
+                it.government.isNotBlank() && it.headOfState.isNotBlank()
+        })
+        assertTrue(political.filter { it.politicalDataStatus == "unverified" }.all {
+            it.leader == "Data pending" && it.government == "Data pending"
+        })
     }
 
     @Test fun everyCountryHasCoreIdentityMetadata() {

@@ -302,7 +302,12 @@ object CoreStrings {
             "module_production" to ("ထုတ်လုပ်ရေးနှင့် စွမ်းအင်" to "PRODUCTION & ENERGY"),
             "module_production_desc" to ("စားနပ်ရိက္ခာ၊ သယံဇာတ၊ လျှပ်စစ်နှင့် ပတ်ဝန်းကျင်" to "Food, resources, electricity and environment"),
             "module_politics" to ("နိုင်ငံရေးနှင့် သတင်း" to "POLITICS & NEWS"),
-            "module_politics_desc" to ("ရွေးကောက်ပွဲ၊ တည်ငြိမ်မှု၊ ကမ္ဘာ့ဖြစ်ရပ်နှင့် သတင်းခေါင်းစဉ်" to "Elections, stability, world events and headlines")
+            "module_politics_desc" to ("ရွေးကောက်ပွဲ၊ တည်ငြိမ်မှု၊ ကမ္ဘာ့ဖြစ်ရပ်နှင့် သတင်းခေါင်းစဉ်" to "Elections, stability, world events and headlines"),
+            "administrative" to ("အုပ်ချုပ်ရေးနယ်မြေ" to "ADMINISTRATIVE DIVISIONS"),
+            "legislature" to ("လွှတ်တော်" to "LEGISLATURE"),
+            "military_personnel" to ("စစ်မှုထမ်းအင်အား" to "MILITARY PERSONNEL"),
+            "military_spending" to ("စစ်ရေးအသုံးစရိတ်" to "MILITARY EXPENDITURE"),
+            "military_equipment" to ("စစ်လက်နက်ပစ္စည်း" to "MILITARY EQUIPMENT")
         )
         val pair = values[key] ?: return key
         return if (my) pair.first else pair.second

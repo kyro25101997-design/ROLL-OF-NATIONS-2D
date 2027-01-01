@@ -48,7 +48,21 @@ data class Country(
     val governmentBalancePercent2026: Double? = null,
     val unemploymentForecast2026: Double? = null,
     val forecastDataYear: Int = 0,
-    val politicalDataStatus: String = "unverified"
+    val politicalDataStatus: String = "unverified",
+    val headOfState: String = "",
+    val headOfGovernment: String = "",
+    val politicalDataYear: Int = 0,
+    val politicalDataSource: String = "",
+    val politicalParties: String = "",
+    val administrativeDivisions: String = "",
+    val legislature: String = "",
+    val mostRecentElectionDate: String = "",
+    val militaryBranches: String = "",
+    val militaryPersonnel: String = "",
+    val militaryExpenditures: String = "",
+    val militaryEquipment: String = "",
+    val militaryServiceAge: String = "",
+    val militaryDeployments: String = ""
 )
 
 fun Country.displayName(language: String): String =
@@ -115,7 +129,7 @@ data class GameState(
 
 /** Complete 195-country baseline. */
 object CountryCatalog {
-    fun starterCountries(): List<Country> = WorldCountryData.countries
+    fun starterCountries(): List<Country> = WorldPoliticalData.applyAll(WorldCountryData.countries)
 }
 
 data class RuleInfo(val number: Int, val title: String, val detail: String)

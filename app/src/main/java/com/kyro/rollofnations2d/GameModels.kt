@@ -307,7 +307,9 @@ object CoreStrings {
             "legislature" to ("လွှတ်တော်" to "LEGISLATURE"),
             "military_personnel" to ("စစ်မှုထမ်းအင်အား" to "MILITARY PERSONNEL"),
             "military_spending" to ("စစ်ရေးအသုံးစရိတ်" to "MILITARY EXPENDITURE"),
-            "military_equipment" to ("စစ်လက်နက်ပစ္စည်း" to "MILITARY EQUIPMENT")
+            "military_equipment" to ("စစ်လက်နက်ပစ္စည်း" to "MILITARY EQUIPMENT"),
+            "turn_label" to ("အလှည့်" to "TURN"),
+            "world_data_partial" to ("ကမ္ဘာ့ဒေတာ ၁၉၅ နိုင်ငံ ထည့်သွင်းပြီး၊ အချို့အချက်အလက်များ အတည်ပြုရန်ကျန်ရှိသည်" to "195-country baseline loaded; some fields remain unverified")
         )
         val pair = values[key] ?: return key
         return if (my) pair.first else pair.second

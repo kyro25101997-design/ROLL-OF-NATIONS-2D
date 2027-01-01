@@ -57,6 +57,13 @@ class WorldCountryDataTest {
         })
     }
 
+    @Test fun all59RequirementsHaveLocalizedTitles() {
+        assertEquals(59, RuleCatalog.all.size)
+        assertEquals(59, (1..59).count {
+            RuleCatalog.displayTitle(RuleCatalog.all[it - 1], "my").isNotBlank()
+        })
+    }
+
     @Test fun everyCountryHasCoreIdentityMetadata() {
         assertTrue(countries.all {
             it.iso2.length == 2 && it.iso3.length == 3 &&

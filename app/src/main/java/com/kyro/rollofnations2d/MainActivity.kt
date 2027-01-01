@@ -83,11 +83,11 @@ class MainActivity:ComponentActivity() {
             Text(t("player_nation"),color=Muted,fontSize=11.sp,fontWeight=FontWeight.Bold)
             Box {
                 TextButton(onClick={countryMenu=true}) {
-                    Text("${player.flag}  ${player.name}  ▾",color=Color.White,fontSize=20.sp,fontWeight=FontWeight.Bold)
+                    Text("${player.flag}  ${player.displayName(state.language)}  ▾",color=Color.White,fontSize=20.sp,fontWeight=FontWeight.Bold)
                 }
                 DropdownMenu(expanded=countryMenu,onDismissRequest={countryMenu=false}) {
                     state.countries.forEach { c ->
-                        DropdownMenuItem(text={Text("${c.flag}  ${c.name}")},onClick={
+                        DropdownMenuItem(text={Text("${c.flag}  ${c.displayName(state.language)}")},onClick={
                             countryMenu=false
                             onSelectCountry(c.id)
                         })
@@ -142,7 +142,7 @@ class MainActivity:ComponentActivity() {
         OutlinedButton(onClick=onSave,modifier=Modifier.fillMaxWidth()) {
             Text(t("save"),color=Accent)
         }
-        Text("${t("systems")}  •  ${state.countries.size} SAMPLE NATIONS",color=Muted,fontSize=9.sp)
+        Text("${t("systems")}  •  ${state.countries.size} ${t("countries_loaded")}",color=Muted,fontSize=9.sp)
     }
 }
 

@@ -30,7 +30,35 @@ private const val MAP_ASSET = "world_countries_110m.geojson"
 private const val MAP_BASE_WIDTH = 720f
 private const val MAP_BASE_HEIGHT = 360f
 
-internal data class WorldMapFeature(val iso3: String, val paths: List<Path>, val marker: Offset? = null)
+internal data class WorldMapFeature(
+    val iso3: String,
+    val paths: List<Path>,
+    val hitRings: List<List<Offset>> = emptyList(),
+    val marker: Offset? = null
+) {
+    fun contains(point: Offset): Boolean {
+        var inside = false
+        hitRings.forEach { ring ->
+            if (pointInRing(point, ring)) inside = !inside
+        }
+        return inside
+    }
+
+    private fun pointInRing(point: Offset, ring: List<Offset>): Boolean {
+        if (ring.size < 3) return false
+        var inside = false
+        var previous = ring.last()
+        ring.forEach { current ->
+            if ((current.y > point.y) != (previous.y > point.y)) {
+                val crossingX = (previous.x - current.x) *
+                    (point.y - current.y) / (previous.y - current.y) + current.x
+                if (point.x < crossingX) inside = !inside
+            }
+            previous = current
+        }
+        return inside
+    }
+}
 
 internal object WorldMapProjection {
     fun project(longitude: Double, latitude: Double): Offset = Offset(
@@ -55,13 +83,24 @@ private object WorldMapGeometry {
             val geometry = feature.optJSONObject("geometry") ?: continue
             val coordinates = geometry.optJSONArray("coordinates") ?: continue
             val paths = ArrayList<Path>()
+            val hitRings = ArrayList<List<Offset>>()
             when (geometry.optString("type")) {
-                "Polygon" -> paths += polygonPath(coordinates)
+                "Polygon" -> {
+                    val built = polygonPath(coordinates)
+                    paths += built.first
+                    hitRings += built.second
+                }
                 "MultiPolygon" -> for (i in 0 until coordinates.length()) {
-                    coordinates.optJSONArray(i)?.let { paths += polygonPath(it) }
+                    coordinates.optJSONArray(i)?.let { polygon ->
+                        val built = polygonPath(polygon)
+                        paths += built.first
+                        hitRings += built.second
+                    }
                 }
             }
-            if (paths.isNotEmpty() && renderedCodes.add(code)) output += WorldMapFeature(code, paths)
+            if (paths.isNotEmpty() && renderedCodes.add(code)) {
+                output += WorldMapFeature(code, paths, hitRings)
+            }
         }
         // Natural Earth 110m omits many microstates at this scale; retain all 195
         // playable countries as selectable coordinate markers rather than dropping them.
@@ -69,27 +108,33 @@ private object WorldMapGeometry {
             val latitude = country.latitude
             val longitude = country.longitude
             if (latitude != null && longitude != null) {
-                output += WorldMapFeature(country.id, emptyList(), WorldMapProjection.project(longitude, latitude))
+                output += WorldMapFeature(country.id, emptyList(), marker = WorldMapProjection.project(longitude, latitude))
             }
         }
         return output
     }
 
-    private fun polygonPath(rings: org.json.JSONArray): Path {
+    private fun polygonPath(rings: org.json.JSONArray): Pair<Path, List<List<Offset>>> {
         val path = Path().apply { fillType = PathFillType.EvenOdd }
+        val hitRings = ArrayList<List<Offset>>()
         for (ringIndex in 0 until rings.length()) {
             val ring = rings.optJSONArray(ringIndex) ?: continue
             if (ring.length() < 3) continue
+            val points = ArrayList<Offset>(ring.length())
             for (pointIndex in 0 until ring.length()) {
                 val point = ring.optJSONArray(pointIndex) ?: continue
                 if (point.length() < 2) continue
                 val projected = WorldMapProjection.project(point.optDouble(0), point.optDouble(1))
-                if (pointIndex == 0) path.moveTo(projected.x, projected.y)
+                points += projected
+                if (points.size == 1) path.moveTo(projected.x, projected.y)
                 else path.lineTo(projected.x, projected.y)
             }
-            path.close()
+            if (points.size >= 3) {
+                path.close()
+                hitRings += points
+            }
         }
-        return path
+        return path to hitRings
     }
 }
 
@@ -149,7 +194,7 @@ fun WorldMapPanel(
                                 (tap.y - top - latestPan.value.y) / (baseScale * latestZoom.value)
                             )
                             val hit = features.asReversed().firstOrNull { feature ->
-                                feature.paths.any { it.contains(point) } ||
+                                feature.contains(point) ||
                                     (feature.marker?.let { (it - point).getDistance() <= 6f } == true)
                             }
                             if (hit != null) onCountrySelected(hit.iso3)

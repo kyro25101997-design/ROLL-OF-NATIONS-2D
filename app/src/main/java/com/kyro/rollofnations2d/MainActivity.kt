@@ -13,6 +13,8 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import coil.compose.AsyncImage
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -83,11 +85,19 @@ class MainActivity:ComponentActivity() {
             Text(t("player_nation"),color=Muted,fontSize=11.sp,fontWeight=FontWeight.Bold)
             Box {
                 TextButton(onClick={countryMenu=true}) {
-                    Text("${player.flag}  ${player.displayName(state.language)}  ▾",color=Color.White,fontSize=20.sp,fontWeight=FontWeight.Bold)
+                    Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(9.dp)) {
+                        AsyncImage(model=player.flagImageUrl,contentDescription="${player.name} flag",modifier=Modifier.size(34.dp,24.dp),contentScale=ContentScale.Fit)
+                        Text("${player.flag}  ${player.displayName(state.language)}  ▾",color=Color.White,fontSize=20.sp,fontWeight=FontWeight.Bold)
+                    }
                 }
                 DropdownMenu(expanded=countryMenu,onDismissRequest={countryMenu=false}) {
                     state.countries.forEach { c ->
-                        DropdownMenuItem(text={Text("${c.flag}  ${c.displayName(state.language)}")},onClick={
+                        DropdownMenuItem(text={
+                            Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+                                AsyncImage(model=c.flagImageUrl,contentDescription="${c.name} flag",modifier=Modifier.size(28.dp,21.dp),contentScale=ContentScale.Fit)
+                                Text("${c.flag}  ${c.displayName(state.language)}")
+                            }
+                        },onClick={
                             countryMenu=false
                             onSelectCountry(c.id)
                         })

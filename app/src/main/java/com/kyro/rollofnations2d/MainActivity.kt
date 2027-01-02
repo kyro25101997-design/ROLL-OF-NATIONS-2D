@@ -32,13 +32,15 @@ class MainActivity:ComponentActivity() {
         setContent {
             var state by remember { mutableStateOf(engine.load()) }
             MaterialTheme {
-                Surface(Modifier.fillMaxSize(),color=Background) {
-                    CommandScreen(state,
-                        onAdvance={state=engine.advanceTurn(state)},
-                        onTurnLength={state=engine.setTurnLength(state,it)},
-                        onLanguage={state=engine.setLanguage(state,it)},
-                        onSelectCountry={state=engine.selectCountry(state,it)},
-                        onSave={engine.save(state)})
+                AppLanguageProvider(state.language) {
+                    Surface(Modifier.fillMaxSize(),color=Background) {
+                        CommandScreen(state,
+                            onAdvance={state=engine.advanceTurn(state)},
+                            onTurnLength={state=engine.setTurnLength(state,it)},
+                            onLanguage={state=engine.setLanguage(state,it)},
+                            onSelectCountry={state=engine.selectCountry(state,it)},
+                            onSave={engine.save(state)})
+                    }
                 }
             }
         }
@@ -58,7 +60,7 @@ class MainActivity:ComponentActivity() {
         verticalArrangement=Arrangement.spacedBy(13.dp)) {
         Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.SpaceBetween,modifier=Modifier.fillMaxWidth()) {
             Column {
-                Text("ROLL OF NATIONS",color=Color.White,fontSize=24.sp,fontWeight=FontWeight.Black,letterSpacing=1.sp)
+                LocalizedText("ROLL OF NATIONS",color=Color.White,fontSize=24.sp,fontWeight=FontWeight.Black,letterSpacing=1.sp)
                 Text(if(my) "၂D ကမ္ဘာ့မဟာဗျူဟာ  •  အခြေခံစနစ်" else "2D WORLD STRATEGY  •  CORE FOUNDATION",color=Accent,fontSize=10.sp,fontWeight=FontWeight.Bold)
             }
             TextButton(onClick={onLanguage(if(my) "en" else "my")}) {

@@ -88,6 +88,17 @@ class WorldCountryDataTest {
         ).contains("မဖြစ်မနေ စစ်မှုထမ်းစနစ် မရှိပါ"))
     }
 
+    @Test fun worldMapProjectionCoversGeographicBoundsAndMyanmar() {
+        val northWest = WorldMapProjection.project(-180.0, 90.0)
+        val southEast = WorldMapProjection.project(180.0, -90.0)
+        val myanmar = WorldMapProjection.project(96.0, 21.0)
+        assertEquals(0f, northWest.x, 0.001f)
+        assertEquals(0f, northWest.y, 0.001f)
+        assertEquals(720f, southEast.x, 0.001f)
+        assertEquals(360f, southEast.y, 0.001f)
+        assertTrue(myanmar.x in 0f..720f && myanmar.y in 0f..360f)
+    }
+
     @Test fun turnCalendarHandlesMonthAndYearBoundaries() {
         assertEquals(TurnDate(2026, 2, 1), TurnCalendar.advance(2026, 1, 0, 1))
         assertEquals(TurnDate(2027, 1, 5), TurnCalendar.advance(2026, 12, 4, 1))

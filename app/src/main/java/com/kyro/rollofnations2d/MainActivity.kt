@@ -166,6 +166,11 @@ class MainActivity:ComponentActivity() {
             LocalizedText(player.politicalDataSource.ifBlank { t("data_pending") },
                 color=Muted,fontSize=9.sp)
         }
+        WorldMapPanel(
+            language = state.language,
+            selectedCountryId = player.id,
+            onCountrySelected = onSelectCountry
+        )
         LocalizedText(t("modules"),color=Accent,fontSize=12.sp,fontWeight=FontWeight.Bold)
         ModuleCard(t("module_world_map"),t("module_world_map_desc"))
         ModuleCard(t("module_military"),t("module_military_desc"))

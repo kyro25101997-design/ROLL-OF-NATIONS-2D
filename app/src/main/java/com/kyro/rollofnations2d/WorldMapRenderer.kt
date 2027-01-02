@@ -30,7 +30,7 @@ private const val MAP_ASSET = "world_countries_110m.geojson"
 private const val MAP_BASE_WIDTH = 720f
 private const val MAP_BASE_HEIGHT = 360f
 
-internal data class WorldMapFeature(val iso3: String, val paths: List<Path>)
+internal data class WorldMapFeature(val iso3: String, val paths: List<Path>, val marker: Offset? = null)
 
 internal object WorldMapProjection {
     fun project(longitude: Double, latitude: Double): Offset = Offset(
@@ -45,6 +45,7 @@ private object WorldMapGeometry {
         val json = context.assets.open(MAP_ASSET).bufferedReader().use { it.readText() }
         val features = JSONObject(json).getJSONArray("features")
         val output = ArrayList<WorldMapFeature>(validCountries.size)
+        val renderedCodes = HashSet<String>()
         for (index in 0 until features.length()) {
             val feature = features.getJSONObject(index)
             val properties = feature.getJSONObject("properties")
@@ -60,7 +61,16 @@ private object WorldMapGeometry {
                     coordinates.optJSONArray(i)?.let { paths += polygonPath(it) }
                 }
             }
-            if (paths.isNotEmpty()) output += WorldMapFeature(code, paths)
+            if (paths.isNotEmpty() && renderedCodes.add(code)) output += WorldMapFeature(code, paths)
+        }
+        // Natural Earth 110m omits many microstates at this scale; retain all 195
+        // playable countries as selectable coordinate markers rather than dropping them.
+        WorldCountryData.countries.filter { it.id !in renderedCodes }.forEach { country ->
+            val latitude = country.latitude
+            val longitude = country.longitude
+            if (latitude != null && longitude != null) {
+                output += WorldMapFeature(country.id, emptyList(), WorldMapProjection.project(longitude, latitude))
+            }
         }
         return output
     }
@@ -137,7 +147,8 @@ fun WorldMapPanel(
                                 (tap.y - top - pan.y) / (baseScale * zoom)
                             )
                             val hit = features.asReversed().firstOrNull { feature ->
-                                feature.paths.any { it.contains(point) }
+                                feature.paths.any { it.contains(point) } ||
+                                    (feature.marker?.let { (it - point).getDistance() <= 6f } == true)
                             }
                             if (hit != null) onCountrySelected(hit.iso3)
                         }
@@ -164,6 +175,11 @@ fun WorldMapPanel(
                         feature.paths.forEach { path ->
                             drawPath(path, fill)
                             drawPath(path, Color(0xFF17251D), style = Stroke(width = 0.55f / zoom))
+                        }
+                        feature.marker?.let { marker ->
+                            drawCircle(fill, radius = 3.8f / zoom, center = marker)
+                            drawCircle(Color(0xFF17251D), radius = 3.8f / zoom, center = marker,
+                                style = Stroke(width = 0.9f / zoom))
                         }
                     }
                 }

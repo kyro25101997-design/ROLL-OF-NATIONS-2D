@@ -29,6 +29,10 @@ jobs:
         with:
           gradle-version: "8.9"
 
+      - name: Validate 195-country political data exporter
+        run: |
+          python -m py_compile tools/translate_world_political.py
+          python tools/translate_world_political.py export --output "$RUNNER_TEMP/world_political_en.json"
       - name: Build APK
         run: gradle testDebugUnitTest assembleDebug
 

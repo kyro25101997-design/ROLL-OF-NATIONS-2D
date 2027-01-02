@@ -21,6 +21,8 @@ object MyanmarFormatter {
         "unknown" to "မသိရှိရပါ",
         "no regular military forces" to "ပုံမှန်စစ်တပ် ဖွဲ့စည်းထားခြင်း မရှိပါ",
         "no conventional military" to "သမားရိုးကျ စစ်တပ်ဖွဲ့စည်းပုံ မရှိပါ",
+        "no military forces" to "စစ်တပ်ဖွဲ့စည်းထားခြင်း မရှိပါ",
+        "not available in source" to "မူရင်းရင်းမြစ်တွင် အချက်အလက် မရရှိပါ",
         "not applicable" to "သက်ဆိုင်မှု မရှိပါ"
     )
 
@@ -52,13 +54,22 @@ object MyanmarFormatter {
     /** Formats dates and digits in a Burmese UI string without changing stored source data. */
     fun formatText(input: String?, language: String): String {
         if (input.isNullOrEmpty() || language != "my") return input.orEmpty()
-        val trimmed = input.trim()
-        knownPhrases[trimmed.lowercase(Locale.ROOT)]?.let { return it }
+        var output = input
         val isoDatePattern = Regex("\\b\\d{4}-\\d{2}-\\d{2}\\b")
-        val withDates = isoDatePattern.replace(input) { match ->
-            formatIsoDateToMyanmar(match.value)
+        output = isoDatePattern.replace(output) { match -> formatIsoDateToMyanmar(match.value) }
+        val usDatePattern = Regex("\\b(\\d{1,2})/(\\d{1,2})/(\\d{4})\\b")
+        output = usDatePattern.replace(output) { match ->
+            val month = match.groupValues[1].toIntOrNull()
+            val day = match.groupValues[2].toIntOrNull()
+            val year = match.groupValues[3].toIntOrNull()
+            if (month != null && month in 1..12 && day != null && day in 1..31 && year != null) {
+                "${toMyanmarDigits(year)} ခုနှစ်၊ ${months[month]} ${toMyanmarDigits(day)} ရက်"
+            } else match.value
         }
-        return toMyanmarDigits(withDates)
+        knownPhrases.entries.sortedByDescending { it.key.length }.forEach { (english, burmese) ->
+            output = Regex(Regex.escape(english), RegexOption.IGNORE_CASE).replace(output, burmese)
+        }
+        return toMyanmarDigits(output)
     }
 
     private fun formatDate(date: LocalDate): String {

@@ -88,6 +88,10 @@ class WorldCountryDataTest {
         ).contains("မဖြစ်မနေ စစ်မှုထမ်းစနစ် မရှိပါ"))
     }
 
+    @Test fun everyPlayableCountryHasAnOfflineMapAnchor() {
+        assertEquals(195, countries.count { it.latitude != null && it.longitude != null })
+    }
+
     @Test fun worldMapProjectionCoversGeographicBoundsAndMyanmar() {
         val northWest = WorldMapProjection.project(-180.0, 90.0)
         val southEast = WorldMapProjection.project(180.0, -90.0)

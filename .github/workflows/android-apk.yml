@@ -2,7 +2,7 @@ name: Android APK Build
 
 on:
   push:
-    branches: [ "main", "feature/full-burmese-political-data" ]
+    branches: [ "main", "feature/full-burmese-political-data", "feature/burmese-fallback-test-fix" ]
   pull_request:
     branches: [ "main" ]
   workflow_dispatch:

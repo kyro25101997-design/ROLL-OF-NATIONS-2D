@@ -29,6 +29,12 @@ class MyanmarFormatterTest {
             MyanmarFormatter.formatText("No regular military forces", "my"))
     }
 
+    @Test fun convertsUsDateEmbeddedInPoliticalText() {
+        val value = MyanmarFormatter.formatText("Election held 8/24/2022", "my")
+        assertTrue(value.contains("၂၀၂၂ ခုနှစ်၊ ဩဂုတ် ၂၄ ရက်"))
+        assertFalse(value.any { it in '0'..'9' })
+    }
+
     @Test fun englishOutputIsUnchanged() {
         assertEquals("Year 2027", MyanmarFormatter.formatText("Year 2027", "en"))
     }

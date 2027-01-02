@@ -26,7 +26,7 @@ class PoliticalTranslationStoreTest {
     fun missingTranslationUsesExistingMyanmarFallback() {
         val data = emptyMap<String, Map<String, String>>()
         assertEquals(
-            "မူရင်းရင်းမြစ်တွင် အချက်အလက် မရရှိပါ",
+            "မြန်မာဘာသာပြန် အချက်အလက် မရရှိသေးပါ",
             PoliticalTranslationStore.text(data, "RUS", "militaryExpenditures", "Not available in source", "my")
         )
     }

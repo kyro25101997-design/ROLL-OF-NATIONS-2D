@@ -107,32 +107,52 @@ class MainActivity:ComponentActivity() {
                     }
                 }
             }
+            LocalizedText("တရားဝင်အမည်: ${player.officialName}  •  ဒေသ: ${player.region} / ${player.subregion}",
+                color=Muted,fontSize=10.sp)
             LocalizedText("${t("capital")}: ${player.capital}  •  ${t("population")}: ${player.population}",
                 color=Muted,fontSize=11.sp)
+            LocalizedText("ငွေကြေး: ${player.currencyName} (${player.currency})  •  ဘာသာစကား: ${player.languages.joinToString(", ")}",
+                color=Muted,fontSize=10.sp)
+            LocalizedText("ဖုန်းကုဒ်: ${player.callingCode}  •  တည်နေရာ: ${player.latitude ?: "—"}, ${player.longitude ?: "—"}  •  ကုန်းတွင်းပိတ်: ${if(player.landlocked) "ဟုတ်" else "မဟုတ်"}",
+                color=Muted,fontSize=10.sp)
+            LocalizedText("နယ်နိမိတ်ချင်း ထိစပ်သောနိုင်ငံများ: ${player.borders.joinToString(", ").ifBlank { t("not_available") }}",
+                color=Muted,fontSize=10.sp)
             LocalizedText("${t("government")}: ${player.displayGovernment(state.language)}  •  ${t("leader")}: ${player.leader}",
                 color=Muted,fontSize=10.sp)
             LocalizedText("${t("head_of_state")}: ${player.headOfState.ifBlank { t("data_pending") }}",
                 color=Muted,fontSize=10.sp)
             LocalizedText("${t("head_of_government")}: ${player.headOfGovernment.ifBlank { t("data_pending") }}",
                 color=Muted,fontSize=10.sp)
-            LocalizedText("${t("political_parties")}: ${player.politicalParties.ifBlank { t("data_pending") }.take(220)}",
+            LocalizedText("${t("political_parties")}: ${player.politicalParties.ifBlank { t("data_pending") }}",
                 color=Muted,fontSize=9.sp)
-            LocalizedText("${t("military_data")}: ${player.militaryBranches.ifBlank { t("data_pending") }.take(180)}",
+            LocalizedText("${t("administrative")}: ${player.administrativeDivisions.ifBlank { t("data_pending") }}",
                 color=Muted,fontSize=9.sp)
-            LocalizedText("${t("gdp")}: ${if(player.gdpDataYear>0) "$ ${player.gdpBillions}B" else t("not_available")}  •  ${t("area")}: ${player.areaKm2} km²",
-                color=Muted,fontSize=11.sp)
-            LocalizedText("${t("administrative")}: ${player.administrativeDivisions.ifBlank { t("data_pending") }.take(180)}",
+            LocalizedText("${t("legislature")}: ${player.legislature.ifBlank { t("data_pending") }}",
                 color=Muted,fontSize=9.sp)
-            LocalizedText("${t("legislature")}: ${player.legislature.ifBlank { t("data_pending") }} • ${player.mostRecentElectionDate.ifBlank { t("not_available") }}",
+            LocalizedText("ရွေးကောက်ပွဲနောက်ဆုံးကျင်းပသည့်ရက်: ${player.mostRecentElectionDate.ifBlank { t("not_available") }}",
                 color=Muted,fontSize=9.sp)
             if(player.nextElectionDate.isNotBlank()) LocalizedText("${t("next_election")}: ${player.nextElectionDate}",
                 color=Accent,fontSize=9.sp)
-            LocalizedText("${t("military_personnel")}: ${player.militaryPersonnel.ifBlank { t("not_available") }.take(160)}",
+            LocalizedText("${t("military_data")}: ${player.militaryBranches.ifBlank { t("data_pending") }}",
                 color=Muted,fontSize=9.sp)
-            LocalizedText("${t("military_spending")}: ${player.militaryExpenditures.ifBlank { t("not_available") }.take(140)}",
+            LocalizedText("${t("military_personnel")}: ${player.militaryPersonnel.ifBlank { t("not_available") }}",
                 color=Muted,fontSize=9.sp)
-            LocalizedText("${t("military_equipment")}: ${player.militaryEquipment.ifBlank { t("not_available") }.take(140)}",
+            LocalizedText("${t("military_spending")}: ${player.militaryExpenditures.ifBlank { t("not_available") }}",
                 color=Muted,fontSize=9.sp)
+            LocalizedText("${t("military_equipment")}: ${player.militaryEquipment.ifBlank { t("not_available") }}",
+                color=Muted,fontSize=9.sp)
+            LocalizedText("စစ်မှုထမ်းအသက်နှင့် စည်းမျဉ်း: ${player.militaryServiceAge.ifBlank { t("not_available") }}",
+                color=Muted,fontSize=9.sp)
+            LocalizedText("ပြည်ပတပ်ဖြန့်ချထားမှု: ${player.militaryDeployments.ifBlank { t("not_available") }}",
+                color=Muted,fontSize=9.sp)
+            LocalizedText("မွေးဖွားမှု: ${player.births2026}  •  သေဆုံးမှု: ${player.deaths2026}  •  အသားတင်ရွှေ့ပြောင်းမှု: ${player.netMigration2026}",
+                color=Muted,fontSize=10.sp)
+            LocalizedText("မွေးဖွားနှုန်း: ${player.fertilityRate2026 ?: "—"}  •  ပျမ်းမျှသက်တမ်း: ${player.lifeExpectancy2026 ?: "—"}  •  အလယ်အသက်: ${player.medianAge2026 ?: "—"}",
+                color=Muted,fontSize=10.sp)
+            LocalizedText("စီးပွားရေးတိုးတက်မှုခန့်မှန်းချက်: ${player.gdpGrowthForecast2026 ?: "—"}%  •  ငွေဖောင်းပွမှု: ${player.inflationForecast2026 ?: "—"}%",
+                color=Muted,fontSize=10.sp)
+            LocalizedText("${t("gdp")}: ${if(player.gdpDataYear>0) "$ ${player.gdpBillions}B" else t("not_available")}  •  ${t("area")}: ${player.areaKm2} km²",
+                color=Muted,fontSize=11.sp)
             LocalizedText("${t("sample_data")}: POP/GDP ${player.populationDataYear}/${if(player.gdpDataYear>0) player.gdpDataYear else t("not_available")}",
                 color=Accent,fontSize=9.sp)
             LocalizedText("${t("population_source")}: UN WPP 2024 • 2026 medium projection",

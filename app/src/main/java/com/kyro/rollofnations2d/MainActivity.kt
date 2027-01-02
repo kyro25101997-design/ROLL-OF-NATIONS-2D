@@ -14,6 +14,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import coil.compose.SubcomposeAsyncImage
 import coil.compose.SubcomposeAsyncImageContent
 import androidx.compose.ui.text.font.FontWeight
@@ -53,8 +54,12 @@ class MainActivity:ComponentActivity() {
 ) {
     val my=state.language=="my"
     fun t(key:String)=CoreStrings.text(state.language,key)
+    val context = LocalContext.current
+    val translations = remember(context) { PoliticalTranslationStore.load(context) }
     val player=state.playerCountry ?: state.countries.firstOrNull() ?: CountryCatalog.starterCountries().first()
     var countryMenu by remember { mutableStateOf(false) }
+    fun political(field: String, value: String): String =
+        PoliticalTranslationStore.text(translations, player.id, field, value, state.language)
 
     Column(Modifier.fillMaxSize().background(Background).verticalScroll(rememberScrollState()).padding(18.dp),
         verticalArrangement=Arrangement.spacedBy(13.dp)) {
@@ -117,33 +122,33 @@ class MainActivity:ComponentActivity() {
                 color=Muted,fontSize=10.sp)
             LocalizedText("နယ်နိမိတ်ချင်း ထိစပ်သောနိုင်ငံများ: ${player.borders.joinToString(", ").ifBlank { t("not_available") }}",
                 color=Muted,fontSize=10.sp)
-            LocalizedText("${t("government")}: ${player.displayGovernment(state.language)}  •  ${t("leader")}: ${player.leader}",
+            LocalizedText("${t("government")}: ${player.displayGovernment(state.language)}  •  ${t("leader")}: ${political("headOfGovernment", player.leader)}",
                 color=Muted,fontSize=10.sp)
-            LocalizedText("${t("head_of_state")}: ${player.headOfState.ifBlank { t("data_pending") }}",
+            LocalizedText("${t("head_of_state")}: ${political("headOfState", player.headOfState).ifBlank { t("data_pending") }}",
                 color=Muted,fontSize=10.sp)
-            LocalizedText("${t("head_of_government")}: ${player.headOfGovernment.ifBlank { t("data_pending") }}",
+            LocalizedText("${t("head_of_government")}: ${political("headOfGovernment", player.headOfGovernment).ifBlank { t("data_pending") }}",
                 color=Muted,fontSize=10.sp)
-            LocalizedText("${t("political_parties")}: ${player.politicalParties.ifBlank { t("data_pending") }}",
+            LocalizedText("${t("political_parties")}: ${political("politicalParties", player.politicalParties).ifBlank { t("data_pending") }}",
                 color=Muted,fontSize=9.sp)
-            LocalizedText("${t("administrative")}: ${player.administrativeDivisions.ifBlank { t("data_pending") }}",
+            LocalizedText("${t("administrative")}: ${political("administrativeDivisions", player.administrativeDivisions).ifBlank { t("data_pending") }}",
                 color=Muted,fontSize=9.sp)
-            LocalizedText("${t("legislature")}: ${player.legislature.ifBlank { t("data_pending") }}",
+            LocalizedText("${t("legislature")}: ${political("legislature", player.legislature).ifBlank { t("data_pending") }}",
                 color=Muted,fontSize=9.sp)
-            LocalizedText("ရွေးကောက်ပွဲနောက်ဆုံးကျင်းပသည့်ရက်: ${player.mostRecentElectionDate.ifBlank { t("not_available") }}",
+            LocalizedText("ရွေးကောက်ပွဲနောက်ဆုံးကျင်းပသည့်ရက်: ${political("mostRecentElectionDate", player.mostRecentElectionDate).ifBlank { t("not_available") }}",
                 color=Muted,fontSize=9.sp)
             if(player.nextElectionDate.isNotBlank()) LocalizedText("${t("next_election")}: ${player.nextElectionDate}",
                 color=Accent,fontSize=9.sp)
-            LocalizedText("${t("military_data")}: ${player.militaryBranches.ifBlank { t("data_pending") }}",
+            LocalizedText("${t("military_data")}: ${political("militaryBranches", player.militaryBranches).ifBlank { t("data_pending") }}",
                 color=Muted,fontSize=9.sp)
-            LocalizedText("${t("military_personnel")}: ${player.militaryPersonnel.ifBlank { t("not_available") }}",
+            LocalizedText("${t("military_personnel")}: ${political("militaryPersonnel", player.militaryPersonnel).ifBlank { t("not_available") }}",
                 color=Muted,fontSize=9.sp)
-            LocalizedText("${t("military_spending")}: ${player.militaryExpenditures.ifBlank { t("not_available") }}",
+            LocalizedText("${t("military_spending")}: ${political("militaryExpenditures", player.militaryExpenditures).ifBlank { t("not_available") }}",
                 color=Muted,fontSize=9.sp)
-            LocalizedText("${t("military_equipment")}: ${player.militaryEquipment.ifBlank { t("not_available") }}",
+            LocalizedText("${t("military_equipment")}: ${political("militaryEquipment", player.militaryEquipment).ifBlank { t("not_available") }}",
                 color=Muted,fontSize=9.sp)
-            LocalizedText("စစ်မှုထမ်းအသက်နှင့် စည်းမျဉ်း: ${player.militaryServiceAge.ifBlank { t("not_available") }}",
+            LocalizedText("စစ်မှုထမ်းအသက်နှင့် စည်းမျဉ်း: ${political("militaryServiceAge", player.militaryServiceAge).ifBlank { t("not_available") }}",
                 color=Muted,fontSize=9.sp)
-            LocalizedText("ပြည်ပတပ်ဖြန့်ချထားမှု: ${player.militaryDeployments.ifBlank { t("not_available") }}",
+            LocalizedText("ပြည်ပတပ်ဖြန့်ချထားမှု: ${political("militaryDeployments", player.militaryDeployments).ifBlank { t("not_available") }}",
                 color=Muted,fontSize=9.sp)
             LocalizedText("မွေးဖွားမှု: ${player.births2026}  •  သေဆုံးမှု: ${player.deaths2026}  •  အသားတင်ရွှေ့ပြောင်းမှု: ${player.netMigration2026}",
                 color=Muted,fontSize=10.sp)

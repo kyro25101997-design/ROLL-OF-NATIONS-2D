@@ -64,7 +64,10 @@ data class Country(
     val militaryEquipment: String = "",
     val militaryServiceAge: String = "",
     val militaryDeployments: String = ""
-)
+) {
+    /** FlagCDN image URL derived from ISO alpha-2; emoji remains the offline fallback. */
+    val flagImageUrl: String? get() = FlagCdn.url(iso2)
+}
 
 fun Country.displayName(language: String): String =
     if (language == "my" && nameMy.isNotBlank()) nameMy else name

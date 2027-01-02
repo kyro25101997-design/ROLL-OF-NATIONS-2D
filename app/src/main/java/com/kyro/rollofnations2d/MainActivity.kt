@@ -61,36 +61,36 @@ class MainActivity:ComponentActivity() {
         Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.SpaceBetween,modifier=Modifier.fillMaxWidth()) {
             Column {
                 LocalizedText("ROLL OF NATIONS",color=Color.White,fontSize=24.sp,fontWeight=FontWeight.Black,letterSpacing=1.sp)
-                Text(if(my) "၂D ကမ္ဘာ့မဟာဗျူဟာ  •  အခြေခံစနစ်" else "2D WORLD STRATEGY  •  CORE FOUNDATION",color=Accent,fontSize=10.sp,fontWeight=FontWeight.Bold)
+                LocalizedText(if(my) "၂D ကမ္ဘာ့မဟာဗျူဟာ  •  အခြေခံစနစ်" else "2D WORLD STRATEGY  •  CORE FOUNDATION",color=Accent,fontSize=10.sp,fontWeight=FontWeight.Bold)
             }
             TextButton(onClick={onLanguage(if(my) "en" else "my")}) {
-                Text(if(my) "မြန်မာ" else "EN / MY",color=Accent,fontWeight=FontWeight.Bold)
+                LocalizedText(if(my) "မြန်မာ" else "EN / MY",color=Accent,fontWeight=FontWeight.Bold)
             }
         }
         PanelCard {
-            Text(t("world_status"),color=Muted,fontSize=11.sp,fontWeight=FontWeight.Bold)
-            Text("${state.year}  •  ${state.month.toString().padStart(2,'0')}  •  ${t("turn_label")} ${state.turn}",
+            LocalizedText(t("world_status"),color=Muted,fontSize=11.sp,fontWeight=FontWeight.Bold)
+            LocalizedText("${state.year}  •  ${state.month.toString().padStart(2,'0')}  •  ${t("turn_label")} ${state.turn}",
                 color=Color.White,fontSize=19.sp,fontWeight=FontWeight.Bold)
-            Text(t("turn_length"),color=Muted,fontSize=10.sp)
+            LocalizedText(t("turn_length"),color=Muted,fontSize=10.sp)
             Row(horizontalArrangement=Arrangement.spacedBy(6.dp)) {
                 listOf(1,3,6,12).forEach { m ->
                     FilterChip(selected=state.turnMonths==m,onClick={onTurnLength(m)},
-                        label={Text(if(m==12) "1Y" else "${m}M")})
+                        label={LocalizedText(if(m==12) "1Y" else "${m}M")})
                 }
             }
             Button(onClick=onAdvance,modifier=Modifier.fillMaxWidth(),
                 colors=ButtonDefaults.buttonColors(containerColor=Accent)) {
-                Text(t("end_turn"),color=Color(0xFF101510),fontWeight=FontWeight.Black)
+                LocalizedText(t("end_turn"),color=Color(0xFF101510),fontWeight=FontWeight.Black)
             }
-            Text(t("auto_save"),color=Muted,fontSize=10.sp)
+            LocalizedText(t("auto_save"),color=Muted,fontSize=10.sp)
         }
         PanelCard {
-            Text(t("player_nation"),color=Muted,fontSize=11.sp,fontWeight=FontWeight.Bold)
+            LocalizedText(t("player_nation"),color=Muted,fontSize=11.sp,fontWeight=FontWeight.Bold)
             Box {
                 TextButton(onClick={countryMenu=true}) {
                     Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(9.dp)) {
                         CountryFlag(player,Modifier.size(34.dp,24.dp))
-                        Text("${player.displayName(state.language)}  ▾",color=Color.White,fontSize=20.sp,fontWeight=FontWeight.Bold)
+                        LocalizedText("${player.displayName(state.language)}  ▾",color=Color.White,fontSize=20.sp,fontWeight=FontWeight.Bold)
                     }
                 }
                 DropdownMenu(expanded=countryMenu,onDismissRequest={countryMenu=false}) {
@@ -98,7 +98,7 @@ class MainActivity:ComponentActivity() {
                         DropdownMenuItem(text={
                             Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)) {
                                 CountryFlag(c,Modifier.size(28.dp,21.dp))
-                                Text(c.displayName(state.language))
+                                LocalizedText(c.displayName(state.language))
                             }
                         },onClick={
                             countryMenu=false
@@ -107,46 +107,46 @@ class MainActivity:ComponentActivity() {
                     }
                 }
             }
-            Text("${t("capital")}: ${player.capital}  •  ${t("population")}: ${player.population}",
+            LocalizedText("${t("capital")}: ${player.capital}  •  ${t("population")}: ${player.population}",
                 color=Muted,fontSize=11.sp)
-            Text("${t("government")}: ${player.displayGovernment(state.language)}  •  ${t("leader")}: ${player.leader}",
+            LocalizedText("${t("government")}: ${player.displayGovernment(state.language)}  •  ${t("leader")}: ${player.leader}",
                 color=Muted,fontSize=10.sp)
-            Text("${t("head_of_state")}: ${player.headOfState.ifBlank { t("data_pending") }}",
+            LocalizedText("${t("head_of_state")}: ${player.headOfState.ifBlank { t("data_pending") }}",
                 color=Muted,fontSize=10.sp)
-            Text("${t("head_of_government")}: ${player.headOfGovernment.ifBlank { t("data_pending") }}",
+            LocalizedText("${t("head_of_government")}: ${player.headOfGovernment.ifBlank { t("data_pending") }}",
                 color=Muted,fontSize=10.sp)
-            Text("${t("political_parties")}: ${player.politicalParties.ifBlank { t("data_pending") }.take(220)}",
+            LocalizedText("${t("political_parties")}: ${player.politicalParties.ifBlank { t("data_pending") }.take(220)}",
                 color=Muted,fontSize=9.sp)
-            Text("${t("military_data")}: ${player.militaryBranches.ifBlank { t("data_pending") }.take(180)}",
+            LocalizedText("${t("military_data")}: ${player.militaryBranches.ifBlank { t("data_pending") }.take(180)}",
                 color=Muted,fontSize=9.sp)
-            Text("${t("gdp")}: ${if(player.gdpDataYear>0) "$ ${player.gdpBillions}B" else t("not_available")}  •  ${t("area")}: ${player.areaKm2} km²",
+            LocalizedText("${t("gdp")}: ${if(player.gdpDataYear>0) "$ ${player.gdpBillions}B" else t("not_available")}  •  ${t("area")}: ${player.areaKm2} km²",
                 color=Muted,fontSize=11.sp)
-            Text("${t("administrative")}: ${player.administrativeDivisions.ifBlank { t("data_pending") }.take(180)}",
+            LocalizedText("${t("administrative")}: ${player.administrativeDivisions.ifBlank { t("data_pending") }.take(180)}",
                 color=Muted,fontSize=9.sp)
-            Text("${t("legislature")}: ${player.legislature.ifBlank { t("data_pending") }} • ${player.mostRecentElectionDate.ifBlank { t("not_available") }}",
+            LocalizedText("${t("legislature")}: ${player.legislature.ifBlank { t("data_pending") }} • ${player.mostRecentElectionDate.ifBlank { t("not_available") }}",
                 color=Muted,fontSize=9.sp)
-            if(player.nextElectionDate.isNotBlank()) Text("${t("next_election")}: ${player.nextElectionDate}",
+            if(player.nextElectionDate.isNotBlank()) LocalizedText("${t("next_election")}: ${player.nextElectionDate}",
                 color=Accent,fontSize=9.sp)
-            Text("${t("military_personnel")}: ${player.militaryPersonnel.ifBlank { t("not_available") }.take(160)}",
+            LocalizedText("${t("military_personnel")}: ${player.militaryPersonnel.ifBlank { t("not_available") }.take(160)}",
                 color=Muted,fontSize=9.sp)
-            Text("${t("military_spending")}: ${player.militaryExpenditures.ifBlank { t("not_available") }.take(140)}",
+            LocalizedText("${t("military_spending")}: ${player.militaryExpenditures.ifBlank { t("not_available") }.take(140)}",
                 color=Muted,fontSize=9.sp)
-            Text("${t("military_equipment")}: ${player.militaryEquipment.ifBlank { t("not_available") }.take(140)}",
+            LocalizedText("${t("military_equipment")}: ${player.militaryEquipment.ifBlank { t("not_available") }.take(140)}",
                 color=Muted,fontSize=9.sp)
-            Text("${t("sample_data")}: POP/GDP ${player.populationDataYear}/${if(player.gdpDataYear>0) player.gdpDataYear else t("not_available")}",
+            LocalizedText("${t("sample_data")}: POP/GDP ${player.populationDataYear}/${if(player.gdpDataYear>0) player.gdpDataYear else t("not_available")}",
                 color=Accent,fontSize=9.sp)
-            Text("${t("population_source")}: UN WPP 2024 • 2026 medium projection",
+            LocalizedText("${t("population_source")}: UN WPP 2024 • 2026 medium projection",
                 color=Muted,fontSize=9.sp)
-            Text("${t("gdp_source")}: World Bank WDI • ${if(player.gdpDataYear>0) player.gdpDataYear else t("not_available")}",
+            LocalizedText("${t("gdp_source")}: World Bank WDI • ${if(player.gdpDataYear>0) player.gdpDataYear else t("not_available")}",
                 color=Muted,fontSize=9.sp)
-            Text("${t("forecast_source")}: IMF WEO • ${if(player.forecastDataYear>0) player.forecastDataYear else t("not_available")}",
+            LocalizedText("${t("forecast_source")}: IMF WEO • ${if(player.forecastDataYear>0) player.forecastDataYear else t("not_available")}",
                 color=Muted,fontSize=9.sp)
-            Text("${t("political_source")}: ${if(player.politicalDataStatus=="unverified") t("data_pending") else "Factbook • 2026-01-22"} • ${player.politicalDataYear}",
+            LocalizedText("${t("political_source")}: ${if(player.politicalDataStatus=="unverified") t("data_pending") else "Factbook • 2026-01-22"} • ${player.politicalDataYear}",
                 color=Accent,fontSize=9.sp)
-            Text(player.politicalDataSource.ifBlank { t("data_pending") },
+            LocalizedText(player.politicalDataSource.ifBlank { t("data_pending") },
                 color=Muted,fontSize=9.sp)
         }
-        Text(t("modules"),color=Accent,fontSize=12.sp,fontWeight=FontWeight.Bold)
+        LocalizedText(t("modules"),color=Accent,fontSize=12.sp,fontWeight=FontWeight.Bold)
         ModuleCard(t("module_world_map"),t("module_world_map_desc"))
         ModuleCard(t("module_military"),t("module_military_desc"))
         ModuleCard(t("module_finance"),t("module_finance_desc"))
@@ -154,38 +154,38 @@ class MainActivity:ComponentActivity() {
         ModuleCard(t("module_society"),t("module_society_desc"))
         ModuleCard(t("module_production"),t("module_production_desc"))
         PanelCard {
-            Text(t("finance"),color=Accent,fontWeight=FontWeight.Bold)
-            Text("${t("treasury")}: $ ${player.treasuryBillions}B",color=Color.White,fontSize=13.sp)
-            Text("${t("gdp")}: ${if(player.gdpDataYear>0) "$ ${player.gdpBillions}B" else t("not_available")}  •  ${t("stability")}: ${player.stability}/100",
+            LocalizedText(t("finance"),color=Accent,fontWeight=FontWeight.Bold)
+            LocalizedText("${t("treasury")}: $ ${player.treasuryBillions}B",color=Color.White,fontSize=13.sp)
+            LocalizedText("${t("gdp")}: ${if(player.gdpDataYear>0) "$ ${player.gdpBillions}B" else t("not_available")}  •  ${t("stability")}: ${player.stability}/100",
                 color=Muted,fontSize=11.sp)
-            Text("${t("population")}: ${player.population}",color=Muted,fontSize=11.sp)
+            LocalizedText("${t("population")}: ${player.population}",color=Muted,fontSize=11.sp)
         }
         ModuleCard(t("module_politics"),t("module_politics_desc"))
         PanelCard {
-            Text(t("news"),color=Accent,fontWeight=FontWeight.Bold)
-            if(state.events.isEmpty()) Text(t("no_news"),color=Muted,fontSize=11.sp)
+            LocalizedText(t("news"),color=Accent,fontWeight=FontWeight.Bold)
+            if(state.events.isEmpty()) LocalizedText(t("no_news"),color=Muted,fontSize=11.sp)
             state.events.takeLast(5).reversed().forEach {
-                Text("${it.title} — ${it.detail}",color=Color(0xFFD7DED3),fontSize=10.sp)
+                LocalizedText("${it.title} — ${it.detail}",color=Color(0xFFD7DED3),fontSize=10.sp)
             }
         }
         PanelCard {
-            Text(t("data_status"),color=Accent,fontWeight=FontWeight.Bold)
-            Text("${state.worldDataYear} • ${if(state.worldDataStatus.contains("PARTIAL")) t("world_data_partial") else t("data_pending")}",color=Color.White,fontSize=12.sp)
-            Text(state.worldDataSource,color=Muted,fontSize=10.sp)
-            Text(t("data_incomplete"),color=Accent,fontSize=10.sp)
+            LocalizedText(t("data_status"),color=Accent,fontWeight=FontWeight.Bold)
+            LocalizedText("${state.worldDataYear} • ${if(state.worldDataStatus.contains("PARTIAL")) t("world_data_partial") else t("data_pending")}",color=Color.White,fontSize=12.sp)
+            LocalizedText(state.worldDataSource,color=Muted,fontSize=10.sp)
+            LocalizedText(t("data_incomplete"),color=Accent,fontSize=10.sp)
         }
         PanelCard {
-            Text(t("requirements"),color=Accent,fontWeight=FontWeight.Bold)
-            Text(t("requirements_desc"),color=Muted,fontSize=11.sp)
+            LocalizedText(t("requirements"),color=Accent,fontWeight=FontWeight.Bold)
+            LocalizedText(t("requirements_desc"),color=Muted,fontSize=11.sp)
             RuleCatalog.all.forEach { rule ->
-                Text("${rule.number.toString().padStart(2,'0')}. ${RuleCatalog.displayTitle(rule,state.language)}",
+                LocalizedText("${rule.number.toString().padStart(2,'0')}. ${RuleCatalog.displayTitle(rule,state.language)}",
                     color=Color(0xFFD7DED3),fontSize=10.sp)
             }
         }
         OutlinedButton(onClick=onSave,modifier=Modifier.fillMaxWidth()) {
-            Text(t("save"),color=Accent)
+            LocalizedText(t("save"),color=Accent)
         }
-        Text("${t("systems")}  •  ${state.countries.size} ${t("countries_loaded")}",color=Muted,fontSize=9.sp)
+        LocalizedText("${t("systems")}  •  ${state.countries.size} ${t("countries_loaded")}",color=Muted,fontSize=9.sp)
     }
 }
 
@@ -195,8 +195,8 @@ class MainActivity:ComponentActivity() {
         contentDescription="${country.name} flag",
         modifier=modifier,
         contentScale=ContentScale.Fit,
-        loading={ Text(country.flag) },
-        error={ Text(country.flag) },
+        loading={ LocalizedText(country.flag) },
+        error={ LocalizedText(country.flag) },
         success={ SubcomposeAsyncImageContent() }
     )
 }
@@ -209,8 +209,8 @@ class MainActivity:ComponentActivity() {
     Row(Modifier.fillMaxWidth().background(Panel,RoundedCornerShape(11.dp)).padding(14.dp),
         verticalAlignment=Alignment.CenterVertically) {
         Column {
-            Text(title,color=Color.White,fontSize=13.sp,fontWeight=FontWeight.Bold)
-            Text(description,color=Muted,fontSize=10.sp)
+            LocalizedText(title,color=Color.White,fontSize=13.sp,fontWeight=FontWeight.Bold)
+            LocalizedText(description,color=Muted,fontSize=10.sp)
         }
     }
 }

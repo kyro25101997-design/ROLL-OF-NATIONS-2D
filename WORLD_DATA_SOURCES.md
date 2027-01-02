@@ -30,6 +30,13 @@ Playable core country set: 195 (193 UN Member States + State of Palestine + Holy
 Later leadership transitions in 2026 may not be reflected in the Factbook snapshot. Detailed live order of battle, unit-level equipment, current deployments and exact branch-by-branch strength still need separate sources.
 - Territory and dependency records outside the 195-country playable set are not included in the core 195 list. They should be added as a separate territories layer rather than silently counted as sovereign countries.
 
+## Offline world map geometry
+
+- The in-app 2D world map uses Natural Earth 1:110m Admin-0 country boundaries, stored locally at `app/src/main/assets/world_countries_110m.geojson`; the map does not need a network connection.
+- Country geometry is linked to the 195 playable country records using ISO alpha-3 codes. Non-core territories and records without a matching core ISO code are not selectable in the country layer.
+- The renderer supports country selection, pinch zoom, pan, and reset. The 110m dataset is intentionally a lightweight global overview; a higher-detail 50m layer can be considered separately.
+- Natural Earth vector data is public domain. Source: https://www.naturalearthdata.com/downloads/110m-cultural-vectors/110m-admin-0-countries/ ; upstream GeoJSON: https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_110m_admin_0_countries.geojson
+
 ## Important modelling notes
 
 - `populationDataYear=2026` means a UN medium-variant projection for 1 July 2026.

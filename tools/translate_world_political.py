@@ -83,7 +83,7 @@ def parse_record_arguments(source: str, start: int) -> list[str]:
 
 def export_english(path: Path) -> dict[str, dict[str, str]]:
     source = KOTLIN.read_text(encoding="utf-8")
-    pattern = re.compile(r'"([A-Z]{3})"\\s+to\\s+CountryPoliticalRecord\\(')
+    pattern = re.compile(r'"([A-Z]{3})"\s+to\s+CountryPoliticalRecord\(')
     result: dict[str, dict[str, str]] = {}
     for match in pattern.finditer(source):
         iso = match.group(1)

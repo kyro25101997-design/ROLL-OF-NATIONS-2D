@@ -5,7 +5,7 @@ import org.json.JSONObject
 
 /**
  * Optional, pre-translated offline political data. The original English model is never
- * modified; missing translations fall back to the existing display formatter.
+ * modified; missing translations use a clear Burmese placeholder instead of mixed-language output.
  */
 object PoliticalTranslationStore {
     private const val ASSET_NAME = "world_political_my.json"
@@ -49,6 +49,6 @@ object PoliticalTranslationStore {
     ): String {
         if (language != "my") return source
         return translations[iso3]?.get(field)?.takeIf { it.isNotBlank() }
-            ?: MyanmarFormatter.formatText(source, language)
+            ?: if (source.isBlank()) "" else "မြန်မာဘာသာပြန် အချက်အလက် မရရှိသေးပါ"
     }
 }

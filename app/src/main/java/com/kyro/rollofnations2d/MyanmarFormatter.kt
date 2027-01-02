@@ -105,7 +105,7 @@ object MyanmarFormatter {
     /** Formats dates and digits in a Burmese UI string without changing stored source data. */
     fun formatText(input: String?, language: String): String {
         if (input.isNullOrEmpty() || language != "my") return input.orEmpty()
-        var output = input
+        var output: String = input
         val isoDatePattern = Regex("\\b\\d{4}-\\d{2}-\\d{2}\\b")
         output = isoDatePattern.replace(output) { match -> formatIsoDateToMyanmar(match.value) }
         val usDatePattern = Regex("\\b(\\d{1,2})/(\\d{1,2})/(\\d{4})\\b")
@@ -118,7 +118,7 @@ object MyanmarFormatter {
             } else match.value
         }
         knownPhrases.entries.sortedByDescending { it.key.length }.forEach { (english, burmese) ->
-            output = Regex(Regex.escape(english), RegexOption.IGNORE_CASE).replace(output, burmese)
+            output = Regex(Regex.escape(english), RegexOption.IGNORE_CASE).replace(output) { burmese }
         }
         return toMyanmarDigits(output)
     }

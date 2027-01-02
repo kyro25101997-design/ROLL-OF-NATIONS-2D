@@ -122,7 +122,7 @@ class MainActivity:ComponentActivity() {
                 color=Muted,fontSize=10.sp)
             LocalizedText("နယ်နိမိတ်ချင်း ထိစပ်သောနိုင်ငံများ: ${player.borders.joinToString(", ").ifBlank { t("not_available") }}",
                 color=Muted,fontSize=10.sp)
-            LocalizedText("${t("government")}: ${player.displayGovernment(state.language)}  •  ${t("leader")}: ${political("headOfGovernment", player.leader)}",
+            LocalizedText("${t("government")}: ${political("governmentType", player.government)}  •  ${t("leader")}: ${political("headOfGovernment", player.leader)}",
                 color=Muted,fontSize=10.sp)
             LocalizedText("${t("head_of_state")}: ${political("headOfState", player.headOfState).ifBlank { t("data_pending") }}",
                 color=Muted,fontSize=10.sp)

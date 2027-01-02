@@ -49,6 +49,6 @@ object PoliticalTranslationStore {
     ): String {
         if (language != "my") return source
         return translations[iso3]?.get(field)?.takeIf { it.isNotBlank() }
-            ?: MyanmarFormatter.formatText(source, language)
+            ?: if (source.isBlank()) "" else "မြန်မာဘာသာပြန် အချက်အလက် မရရှိသေးပါ"
     }
 }

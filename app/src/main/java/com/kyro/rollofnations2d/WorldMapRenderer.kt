@@ -194,7 +194,7 @@ fun WorldMapPanel(
         Row(verticalAlignment = Alignment.CenterVertically) {
             LocalizedText(
                 if (my) "မြေပုံဒေတာ: Natural Earth 110m • Offline"
-                else "Map data: Natural Earth 110m • Offline",
+                else "Map data: Natural Earth 110m • Offline • ${features.size}/195",
                 color = Color(0xFF9AA69A), fontSize = 9.sp, modifier = Modifier.weight(1f)
             )
             LocalizedText(

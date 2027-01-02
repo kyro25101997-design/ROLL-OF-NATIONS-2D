@@ -59,6 +59,35 @@ class WorldCountryDataTest {
         assertTrue(palestine.militaryPersonnel.contains("28,000"))
     }
 
+
+    @Test fun politicalMilitaryDatasetContainsNoCorruptedObjectPlaceholders() {
+        val political = CountryCatalog.starterCountries()
+        assertEquals(195, political.size)
+        political.forEach { country ->
+            val values = listOf(
+                country.government, country.headOfState, country.headOfGovernment,
+                country.politicalParties, country.administrativeDivisions,
+                country.legislature, country.mostRecentElectionDate,
+                country.militaryBranches, country.militaryPersonnel,
+                country.militaryExpenditures, country.militaryEquipment,
+                country.militaryServiceAge, country.militaryDeployments
+            )
+            assertTrue("${country.id} contains corrupted object placeholder",
+                values.none { it.contains("[object Object]", ignoreCase = true) })
+        }
+    }
+
+    @Test fun politicalAndMilitaryDescriptionsReceiveBurmeseTerminology() {
+        assertEquals("သမ္မတစနစ် သမ္မတနိုင်ငံ",
+            MyanmarFormatter.formatText("presidential republic", "my"))
+        assertTrue(MyanmarFormatter.formatText(
+            "Army, Navy, Air Force and National Guard", "my"
+        ).contains("ကြည်းတပ်"))
+        assertTrue(MyanmarFormatter.formatText(
+            "No conscription; voluntary military service", "my"
+        ).contains("မဖြစ်မနေ စစ်မှုထမ်းစနစ် မရှိပါ"))
+    }
+
     @Test fun turnCalendarHandlesMonthAndYearBoundaries() {
         assertEquals(TurnDate(2026, 2, 1), TurnCalendar.advance(2026, 1, 0, 1))
         assertEquals(TurnDate(2027, 1, 5), TurnCalendar.advance(2026, 12, 4, 1))

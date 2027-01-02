@@ -117,6 +117,15 @@ class WorldCountryDataTest {
         })
     }
 
+    @Test fun flagCdnUrlsUseValidatedIso2CodesAndKeepEmojiFallback() {
+        assertEquals("https://flagcdn.com/w80/mm.png", FlagCdn.url("MM"))
+        assertEquals("https://flagcdn.com/w80/us.png", FlagCdn.url("US"))
+        assertEquals(null, FlagCdn.url(""))
+        assertEquals(null, FlagCdn.url("MMR"))
+        assertEquals("https://flagcdn.com/w80/mm.png", countries.first { it.id == "MMR" }.flagImageUrl)
+        assertTrue(countries.all { it.flag.isNotBlank() })
+    }
+
     @Test fun everyCountryHasCoreIdentityMetadata() {
         assertTrue(countries.all {
             it.iso2.length == 2 && it.iso3.length == 3 &&

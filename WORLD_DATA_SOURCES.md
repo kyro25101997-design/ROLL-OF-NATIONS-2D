@@ -33,7 +33,7 @@ Later leadership transitions in 2026 may not be reflected in the Factbook snapsh
 ## Offline world map geometry
 
 - The in-app 2D world map uses Natural Earth 1:110m Admin-0 country boundaries, stored locally at `app/src/main/assets/world_countries_110m.geojson`; the map does not need a network connection.
-- Country geometry is linked to the 195 playable country records using ISO alpha-3 codes. Non-core territories and records without a matching core ISO code are not selectable in the country layer.
+- Country geometry is linked to the 195 playable country records using ISO alpha-3 codes. Natural Earth 110m contains 166 matching polygon records in this build; the 29 small countries omitted at this scale are added as coordinate markers from the existing country baseline, so all 195 core countries remain selectable. Non-core territories are not selectable.
 - The renderer supports country selection, pinch zoom, pan, and reset. The 110m dataset is intentionally a lightweight global overview; a higher-detail 50m layer can be considered separately.
 - Natural Earth vector data is public domain. Source: https://www.naturalearthdata.com/downloads/110m-cultural-vectors/110m-admin-0-countries/ ; upstream GeoJSON: https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_110m_admin_0_countries.geojson
 

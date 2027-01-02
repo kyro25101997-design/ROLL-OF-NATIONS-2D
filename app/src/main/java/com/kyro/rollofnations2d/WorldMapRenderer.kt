@@ -108,6 +108,8 @@ fun WorldMapPanel(
     }
     var zoom by remember { mutableFloatStateOf(1f) }
     var pan by remember { mutableStateOf(Offset.Zero) }
+    val latestZoom = rememberUpdatedState(zoom)
+    val latestPan = rememberUpdatedState(pan)
     val my = language == "my"
 
     Column(
@@ -137,14 +139,14 @@ fun WorldMapPanel(
         ) {
             Canvas(
                 Modifier.fillMaxSize()
-                    .pointerInput(features, zoom, pan) {
+                    .pointerInput(features) {
                         detectTapGestures { tap ->
                             val baseScale = min(size.width / MAP_BASE_WIDTH, size.height / MAP_BASE_HEIGHT)
                             val left = (size.width - MAP_BASE_WIDTH * baseScale) / 2f
                             val top = (size.height - MAP_BASE_HEIGHT * baseScale) / 2f
                             val point = Offset(
-                                (tap.x - left - pan.x) / (baseScale * zoom),
-                                (tap.y - top - pan.y) / (baseScale * zoom)
+                                (tap.x - left - latestPan.value.x) / (baseScale * latestZoom.value),
+                                (tap.y - top - latestPan.value.y) / (baseScale * latestZoom.value)
                             )
                             val hit = features.asReversed().firstOrNull { feature ->
                                 feature.paths.any { it.contains(point) } ||
@@ -155,10 +157,12 @@ fun WorldMapPanel(
                     }
                     .pointerInput(Unit) {
                         detectTransformGestures { centroid, panChange, zoomChange, _ ->
-                            val nextZoom = (zoom * zoomChange).coerceIn(1f, 7f)
-                            pan = centroid - (centroid - pan) * (nextZoom / zoom) + panChange
+                            val currentZoom = latestZoom.value
+                            val currentPan = latestPan.value
+                            val nextZoom = (currentZoom * zoomChange).coerceIn(1f, 7f)
+                            pan = centroid - (centroid - currentPan) * (nextZoom / currentZoom) + panChange
                             zoom = nextZoom
-                            if (zoom == 1f) pan = Offset.Zero
+                            if (nextZoom == 1f) pan = Offset.Zero
                         }
                     }
             ) {
